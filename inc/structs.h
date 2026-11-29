@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 14:34:21 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/27 14:34:28 by dcresce          ###   ########.ch       */
+/*   Created: 2026/11/29 21:40:28 by dcresce           #+#    #+#             */
+/*   Updated: 2026/11/29 21:40:28 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,41 @@
 # define STRUCTS_H
 
 # include <stdbool.h>
+
+typedef struct s_vec2
+{
+	double	x;
+	double	y;
+}	t_vec2;
+
+typedef struct s_player
+{
+	t_vec2	pos;
+	t_vec2	dir;
+	t_vec2	plane;
+}	t_player;
+
+typedef struct s_ray
+{
+	t_vec2	dir;
+	int		map_x;
+	int		map_y;
+	int		step_x;
+	int		step_y;
+	double	side_dist_x;
+	double	side_dist_y;
+	double	delta_dist_x;
+	double	delta_dist_y;
+	int		side;
+}	t_ray;
+
+typedef enum e_id
+{
+	E_NO,
+	E_SO,
+	E_EA,
+	E_WE
+}	t_id;
 
 typedef struct s_column
 {

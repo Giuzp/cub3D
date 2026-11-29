@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 14:57:05 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/27 14:57:05 by dcresce          ###   ########.ch       */
+/*   Created: 2026/11/29 21:39:05 by dcresce           #+#    #+#             */
+/*   Updated: 2026/11/29 21:39:17 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,19 +39,18 @@ void	render_game(t_config *conf)
  */
 static void	draw_column(t_config *conf, int i)
 {
-	t_column	*col;
+	t_column	col;
 
-	col = ft_calloc(sizeof(t_column), 1);
+	col = (t_column){0};
 	//-------------------------------------
 	// CALCULATE COLUMN
-	calculate_dist(conf, col, i);
+	calculate_dist(conf, &col, i);
 	// END OF CALCULATE COLUMN
 	//-------------------------------------
 
 	//-------------------------------------
 	// RENDER COLUMN
-	render_column(conf, col, i);
+	//render_column(conf, col, i);
 	// END OF RENDER COLUMN
 	//-------------------------------------
-	free(col);
 }

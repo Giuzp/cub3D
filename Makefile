@@ -6,7 +6,7 @@
 #    By: jturrel <jturrel@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/05 16:33:55 by dcresce           #+#    #+#              #
-#    Updated: 2026/11/27 14:46:15 by jturrel          ###   ########.fr        #
+#    Updated: 2026/11/29 21:43:25 by jturrel          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,13 +59,13 @@ MINIMAP = minimap minimap_helpers
 CLEANING_DIR = src/cleaning/
 CLEANING = clean_exit clean_helpers
 
-RAYCAST_DIR = src/raycasting
+RAYCAST_DIR = src/raycasting/
 RAYCAST = raycasting 
 
-RAY_BACK_DIR = src/raycasting/backend
-RAY_BACK = 
+RAY_BACK_DIR = src/raycasting/backend/
+RAY_BACK = calculate_dist
 
-RAY_FRONT_DIR = src/raycasting/frontend
+RAY_FRONT_DIR = src/raycasting/frontend/
 RAY_FRONT = render_column
 
 SRC_FILES += $(MAIN)
