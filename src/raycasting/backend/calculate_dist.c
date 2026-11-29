@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 14:54:31 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/27 14:55:37 by dcresce          ###   ########.ch       */
+/*   Created: 2026/11/29 21:45:17 by dcresce           #+#    #+#             */
+/*   Updated: 2026/11/29 21:45:29 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,7 @@
  */
 void	calculate_dist(t_config *conf, t_column *col, int i)
 {
-	
+	(void)conf;
+	(void)col;
+	(void)i;
 }
