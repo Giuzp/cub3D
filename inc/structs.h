@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 21:45:53 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/29 21:45:53 by dcresce          ###   ########.ch       */
+/*   Created: 2026/11/30 21:12:13 by dcresce           #+#    #+#             */
+/*   Updated: 2026/11/30 21:14:39 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,14 @@ typedef struct s_minimap
 	char	**discovered;	//Discovered tiles map
 }	t_minimap;
 
+typedef struct s_textures
+{
+	int	no;
+	int	so;
+	int	we;
+	int	ea;
+}	t_textures;
+
 typedef struct s_config
 {
 	// map layout
@@ -86,6 +94,8 @@ typedef struct s_config
 	// Player infos
 	double		p_pos[2];
 	char		p_dir;
+	// textures fds
+	t_textures	txt;
 	// mlx image data
 	t_mlx		mlx;
 	// minimap
