@@ -6,7 +6,7 @@
 #    By: jturrel <jturrel@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/05 16:33:55 by dcresce           #+#    #+#              #
-#    Updated: 2026/11/29 21:45:06 by jturrel          ###   ########.fr        #
+#    Updated: 2026/12/01 14:11:54 by jturrel          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,7 +48,7 @@ read_store_cubfile \
 utils_parsing \
 checking_parsing \
 check_map_is_ok texture_identifiers \
-config_init
+config_init parsing_helpers
 
 MLX_SRC_DIR = src/mlx/
 MLX = mlx_init mlx_keys mlx_loop mlx_draw mlx_monitor_selection_bonus

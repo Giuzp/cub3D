@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config_init.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jturrel <jturrel@student.42.fr>            +#+  +:+       +#+        */
+/*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 14:45:02 by jturrel           #+#    #+#             */
-/*   Updated: 2026/11/26 14:45:03 by jturrel          ###   ########.fr       */
+/*   Created: 2026/12/01 11:37:39 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/01 11:37:39 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,6 @@ t_config	*config_init(char **buffer, t_exit_code *exit_code)
 		}
 		i++;
 	}
-	config->p_dir = '\0';
 	return (config);
 }
 

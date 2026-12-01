@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 21:12:13 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/30 21:14:39 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/01 11:46:34 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/01 14:12:34 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,33 @@
 # define STRUCTS_H
 
 # include <stdbool.h>
+
+typedef struct s_vec2
+{
+	double	x;
+	double	y;
+}	t_vec2;
+
+typedef struct s_player
+{
+	t_vec2	pos;
+	t_vec2	dir;
+	t_vec2	plane;
+}	t_player;
+
+typedef struct s_ray
+{
+	t_vec2	dir;
+	int		map_x;
+	int		map_y;
+	int		step_x;
+	int		step_y;
+	double	side_dist_x;
+	double	side_dist_y;
+	double	delta_dist_x;
+	double	delta_dist_y;
+	int		side;
+}	t_ray;
 
 typedef enum e_id
 {
@@ -92,10 +119,7 @@ typedef struct s_config
 	int			col_f[3];
 	int			col_c[3];
 	// Player infos
-	double		p_pos[2];
-	char		p_dir;
-	// textures fds
-	t_textures	txt;
+	t_player	p;
 	// mlx image data
 	t_mlx		mlx;
 	// minimap

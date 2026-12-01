@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   minimap.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jturrel <jturrel@student.42.fr>            +#+  +:+       +#+        */
+/*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 11:44:20 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/26 13:49:47 by jturrel          ###   ########.fr       */
+/*   Created: 2026/12/01 11:53:34 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/01 11:53:34 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub.h"
 
-static void	generate_minimap_buffer(t_config *conf, double *pos);
+static void	generate_minimap_buffer(t_config *conf, t_vec2 *pos);
 static void	draw_minimap(t_config *conf);
 
 /**
@@ -29,7 +29,7 @@ void	render_minimap(t_config *conf)
 	conf->mp.minimap = init_minimap(conf->mp.width, conf->mp.height);
 	if (!conf->mp.minimap)
 		clean_exit(E_MALLOC, MALLOC, conf, NULL);
-	generate_minimap_buffer(conf, conf->p_pos);
+	generate_minimap_buffer(conf, &conf->p.pos);
 	draw_minimap(conf);
 	mlx_put_image_to_window(conf->mlx.mlx, conf->mlx.win,
 		conf->mlx.frame.img, 0, 0);
@@ -43,7 +43,7 @@ void	render_minimap(t_config *conf)
  * @param[in]	conf	Conf struct with minimap structure and sizes
  * @param[in]	pos		Player positions, here only to respect the 42 norm
  */
-static void	generate_minimap_buffer(t_config *conf, double *pos)
+static void	generate_minimap_buffer(t_config *conf, t_vec2 *pos)
 {
 	int	x;
 	int	y;
@@ -55,14 +55,14 @@ static void	generate_minimap_buffer(t_config *conf, double *pos)
 	y = -1;
 	while (++y < conf->mp.height)
 	{
-		map_y = (int)floor(pos[1] + (double)(y - conf->mp.height / 2) / TS);
+		map_y = (int)floor(pos->y + (double)(y - conf->mp.height / 2) / TS);
 		map_size[1] = 0;
 		if (map_y >= 0 && map_y < map_size[0])
 			map_size[1] = (int)ft_strlen(conf->map[map_y]);
 		x = -1;
 		while (++x < conf->mp.width)
 		{
-			map_x = (int)floor(pos[0] + (double)(x - conf->mp.width / 2) / TS);
+			map_x = (int)floor(pos->x + (double)(x - conf->mp.width / 2) / TS);
 			if (map_x < 0 || map_y < 0 || map_y >= map_size[0]
 				|| map_x >= map_size[1])
 				conf->mp.minimap[y][x] = ' ';
