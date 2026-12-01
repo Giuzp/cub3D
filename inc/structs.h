@@ -58,6 +58,7 @@ typedef struct s_mlx
 	void	*mlx;
 	void	*win;
 	t_image	frame;
+	t_image textures[4];
 }	t_mlx;
 
 typedef struct s_minimap

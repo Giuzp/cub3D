@@ -28,6 +28,7 @@ int	main(int argc, char **argv)
 	conf = get_config(argv[1]);
 	init_mlx(conf);
 	init_image(conf);
+	init_texture_image(conf); // if no, clean config
 	mlx_put_image_to_window(conf->mlx.mlx, conf->mlx.win,
 		conf->mlx.frame.img, 0, 0);
 	mlx_key_hook(conf->mlx.win, key_hook, conf);

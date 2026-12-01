@@ -21,5 +21,6 @@ void	calculate_dist(t_config *conf, t_column *col, int i);
 
 // frontend
 void	render_column(t_config *conf, t_column *col, int i);
+int     init_texture_image(t_config *conf);
 
 #endif

@@ -26,7 +26,7 @@ SRCS_DIR 	= ./
 OBJS_DIR 	= obj/
 CC 			= gcc
 RM 			= rm -f
-CFLAGS 		= -Wall -Wextra -Werror -std=c99 -D_POSIX_C_SOURCE=200809L -g #-fsanitize=address
+CFLAGS 		= -Wall -Wextra -Werror -std=c99 -D_POSIX_C_SOURCE=200809L -g -fsanitize=address
 
 #mlx
 MLX_DIR = minilibx
@@ -66,7 +66,8 @@ RAY_BACK_DIR = src/raycasting/backend/
 RAY_BACK = calculate_dist
 
 RAY_FRONT_DIR = src/raycasting/frontend/
-RAY_FRONT = render_column
+RAY_FRONT = render_column \
+init_texture_image
 
 SRC_FILES += $(MAIN)
 SRC_FILES += $(addprefix $(PARS_DIR),$(PARS))

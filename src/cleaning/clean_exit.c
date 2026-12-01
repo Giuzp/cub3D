@@ -13,6 +13,7 @@
 #include "cub.h"
 #include <string.h>
 
+void destroy_textures(t_mlx *mlx);
 /**
  * @brief	Cleans the config and exit code structs and exits with the correct
  * 			message and exit code
@@ -69,6 +70,7 @@ void	clean_mlx(t_mlx *mlx)
 		return ;
 	if (mlx->frame.img)
 		mlx_destroy_image(mlx->mlx, mlx->frame.img);
+	destroy_textures(mlx);
 	ft_bzero(&mlx->frame, sizeof(mlx->frame));
 	if (mlx->win)
 		mlx_destroy_window(mlx->mlx, mlx->win);
@@ -91,4 +93,18 @@ void	clean_minimap(t_minimap *mp)
 		free_split(mp->discovered);
 	if (mp->minimap)
 		free_split(mp->minimap);
+}
+
+void destroy_textures(t_mlx *mlx)
+{
+    int i;
+
+    i = 0;
+    while (i < 4)
+    {
+        if (mlx->textures[i].img)
+            mlx_destroy_image(mlx->mlx, mlx->textures[i].img);
+        ft_bzero(&mlx->textures[i], sizeof(t_image));
+        i++;
+    }
 }
