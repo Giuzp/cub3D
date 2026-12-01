@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 11:36:35 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/01 11:36:40 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/01 11:50:33 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/01 11:50:33 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ bool		check_color_commas(char *str);
 
 //Map store and validation
 char		**store_map(int fd);			//store the map from the .cub file
-void		validate_map(char **map, t_vec2 *p_pos, t_vec2 *p_dir);	//check map
+void		validate_map(char **map, t_player *p);	//check map
 int			count_lines(char **map);		//count lines in map
 char		**dup_array(char **array);		//duplicates the map for flood fill
 bool		check_for_missing_spots(char **map, int *x, int *y);

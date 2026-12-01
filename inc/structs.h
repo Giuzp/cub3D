@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 21:40:28 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/01 11:20:35 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/01 11:46:34 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/01 11:46:43 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,8 +111,7 @@ typedef struct s_config
 	int			col_f[3];
 	int			col_c[3];
 	// Player infos
-	t_vec2		p_pos;
-	t_vec2		p_dir;
+	t_player	p;
 	// mlx image data
 	t_mlx		mlx;
 	// minimap

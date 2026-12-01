@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 11:38:13 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/01 11:38:59 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/01 11:53:34 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/01 11:53:34 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	render_minimap(t_config *conf)
 	conf->mp.minimap = init_minimap(conf->mp.width, conf->mp.height);
 	if (!conf->mp.minimap)
 		clean_exit(E_MALLOC, MALLOC, conf, NULL);
-	generate_minimap_buffer(conf, &conf->p_pos);
+	generate_minimap_buffer(conf, &conf->p.pos);
 	draw_minimap(conf);
 	mlx_put_image_to_window(conf->mlx.mlx, conf->mlx.win,
 		conf->mlx.frame.img, 0, 0);

@@ -5,15 +5,15 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 11:39:42 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/01 11:41:05 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/01 11:53:08 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/01 11:53:08 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub.h"
 
-static void	check_chars_and_pos(char **map, t_vec2 *p_pos, t_vec2 *p_dir);
-static void	update_player(t_vec2 *p_pos, t_vec2 *p_dir, int *i_j, char player);
+static void	check_chars_and_pos(char **map, t_player *p);
+static void	update_player(t_player *p, int *i_j, char player);
 static void	flood_fill(char **map, int x, int y);
 
 /**
@@ -23,15 +23,15 @@ static void	flood_fill(char **map, int x, int y);
  * @param[out]	p_pos	Position of the player in the map
  * @param[out]	p_dir	Direction where the player is looking
  */
-void	validate_map(char **map, t_vec2 *p_pos, t_vec2 *p_dir)
+void	validate_map(char **map, t_player *p)
 {
 	char	**flood;
 	int		check_x;
 	int		check_y;
 
-	check_chars_and_pos(map, p_pos, p_dir);
+	check_chars_and_pos(map, p);
 	flood = dup_array(map);
-	flood_fill(flood, p_pos->x, p_pos->y);
+	flood_fill(flood, p->pos.x, p->pos.y);
 	check_x = 0;
 	check_y = 0;
 	while (check_for_missing_spots(flood, &check_x, &check_y))
@@ -46,12 +46,12 @@ void	validate_map(char **map, t_vec2 *p_pos, t_vec2 *p_dir)
  * @param[out]	p_pos	Position of the player in the map
  * @param[out]	p_dir	Direction where the player is looking
  */
-static void	check_chars_and_pos(char **map, t_vec2 *p_pos, t_vec2 *p_dir)
+static void	check_chars_and_pos(char **map, t_player *p)
 {
 	int		i_j[2];
-	bool	p;
+	bool	p_exists;
 
-	p = false;
+	p_exists = false;
 	i_j[0] = -1;
 	while (map[++(i_j[0])])
 	{
@@ -63,41 +63,41 @@ static void	check_chars_and_pos(char **map, t_vec2 *p_pos, t_vec2 *p_dir)
 				clean_exit(E_CHAR_UN, CHAR_UN, NULL, NULL);
 			if (ft_strchr("NSWE", map[i_j[0]][i_j[1]]))
 			{
-				if (p)
+				if (p_exists)
 					clean_exit(E_MULT_P, MULT_P, NULL, NULL);
-				update_player(p_pos, p_dir, i_j, map[i_j[0]][i_j[1]]);
+				update_player(p, i_j, map[i_j[0]][i_j[1]]);
 				map[i_j[0]][i_j[1]] = '0';
-				p = true;
+				p_exists = true;
 			}
 		}
 	}
-	if (!p)
+	if (!p_exists)
 		clean_exit(E_NO_P, NO_P, NULL, NULL);
 }
 
-static void	update_player(t_vec2 *p_pos, t_vec2 *p_dir, int *i_j, char player)
+static void	update_player(t_player *p, int *i_j, char player)
 {
-	p_pos->x = i_j[1];
-	p_pos->y = i_j[0];
+	p->pos.x = i_j[1];
+	p->pos.y = i_j[0];
 	if (player == 'N')
 	{
-		p_dir->x = 0.0;
-		p_dir->y = -1.0;
+		p->dir.x = 0.0;
+		p->dir.y = -1.0;
 	}
 	else if (player == 'S')
 	{
-		p_dir->x = 0.0;
-		p_dir->y = 1.0;
+		p->dir.x = 0.0;
+		p->dir.y = 1.0;
 	}
 	else if (player == 'E')
 	{
-		p_dir->x = 1.0;
-		p_dir->y = 0.0;
+		p->dir.x = 1.0;
+		p->dir.y = 0.0;
 	}
 	else if (player == 'W')
 	{
-		p_dir->x = -1.0;
-		p_dir->y = 0.0;
+		p->dir.x = -1.0;
+		p->dir.y = 0.0;
 	}
 }
 
