@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 11:56:46 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/26 22:15:08 by jturrel          ###   ########.fr       */
+/*   Created: 2026/12/01 11:23:29 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/01 11:24:00 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,16 +27,16 @@ t_config	*get_config(char *map_path)
 	t_config	*conf;
 	int			fd;
 	char		**map;
-	int			p_pos[2];
+	t_vec2		p_pos;
 
 	fd = check_path(map_path);
 	if (fd < 0)
 		clean_exit(E_OPEN, OPEN, NULL, NULL);
 	conf = read_store_cubfile(fd, map_path);
 	map = store_map(fd);
-	validate_map(map, p_pos, &(conf->p_dir));
-	conf->p_pos[0] = p_pos[0] + 0.5;
-	conf->p_pos[1] = p_pos[1] + 0.5;
+	validate_map(map, &p_pos, &(conf->p_dir));
+	conf->p_pos.x = p_pos.x + 0.5;
+	conf->p_pos.y = p_pos.y + 0.5;
 	conf->map = map;
 	close(fd);
 	return (conf);
