@@ -77,6 +77,12 @@ static void	init_ray(t_config *conf, t_ray *ray, int i)
 		ray->step_y = 1;
 }
 
+/**
+ * @brief	Sets the ray distances to the first X and Y grid boundaries
+ *
+ * @param[in]	conf	Config containing the player position
+ * @param[in,out]	ray	Initialized ray whose side distances are set
+ */
 static void	init_side_dist(t_config *conf, t_ray *ray)
 {
 	if (ray->dir.x == 0.0)
@@ -97,6 +103,12 @@ static void	init_side_dist(t_config *conf, t_ray *ray)
 			* ray->delta_dist_y;
 }
 
+/**
+ * @brief	Selects the wall texture from the hit axis and ray direction
+ *
+ * @param[in]	ray	Ray state after hitting a wall
+ * @param[out]	col	Column whose texture ID is set
+ */
 static void	get_wall_face(t_ray *ray, t_column *col)
 {
 	if (ray->side == 0)

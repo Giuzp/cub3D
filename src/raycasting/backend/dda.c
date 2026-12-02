@@ -18,7 +18,7 @@ static bool	is_inside_map(char **map, int x, int y);
  * @brief	Runs the DDA to find the first wall to hit
  * 
  * @param[in]	conf	config struct
- * @param[in]	ray		ray struct
+ * @param[in,out]	ray	Traversal state updated until the first wall hit
  */
 void	run_dda(t_config *conf, t_ray *ray)
 {
@@ -49,6 +49,7 @@ void	run_dda(t_config *conf, t_ray *ray)
  * @param[in]	map	the map of the game
  * @param[in]	x	x coordinate of the cell
  * @param[in]	y	y coordinate of the cell
+ * @return		True if the cell exists and is not a void space
  */
 static bool	is_inside_map(char **map, int x, int y)
 {

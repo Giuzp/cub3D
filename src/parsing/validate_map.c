@@ -20,8 +20,7 @@ static void	flood_fill(char **map, int x, int y);
  * @brief	Validates map shape and content
  * 
  * @param[in]	map		An array representing the map to validate
- * @param[out]	p_pos	Position of the player in the map
- * @param[out]	p_dir	Direction where the player is looking
+ * @param[out]	p		Player whose position and direction are set
  */
 void	validate_map(char **map, t_player *p)
 {
@@ -43,8 +42,7 @@ void	validate_map(char **map, t_player *p)
  * @brief	Checks for the chars used in the map and the player position
  * 
  * @param[in]	map		An array representing the map to validate
- * @param[out]	p_pos	Position of the player in the map
- * @param[out]	p_dir	Direction where the player is looking
+ * @param[out]	p		Player whose position and direction are set
  */
 static void	check_chars_and_pos(char **map, t_player *p)
 {
@@ -75,6 +73,13 @@ static void	check_chars_and_pos(char **map, t_player *p)
 		clean_exit(E_NO_P, NO_P, NULL, NULL);
 }
 
+/**
+ * @brief	Sets the player cell and unit direction from the spawn character
+ *
+ * @param[out]	p		Player whose position and direction are set
+ * @param[in]	i_j		Map indices: row at index 0, column at index 1
+ * @param[in]	player	Spawn character: N, S, E or W
+ */
 static void	update_player(t_player *p, int *i_j, char player)
 {
 	p->pos.x = i_j[1];

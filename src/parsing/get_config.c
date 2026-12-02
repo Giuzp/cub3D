@@ -78,6 +78,7 @@ static int	check_path(char *path)
  * 
  * @param[in]	fd		File descriptor to check and close
  * @param[in]	path	Scene file to reopen after checking
+ * @return		File descriptor positioned at the start of the scene
  */
 static int	check_file_bytes(int fd, char *path)
 {
