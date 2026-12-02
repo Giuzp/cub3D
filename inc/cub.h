@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 14:29:56 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/27 14:30:01 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/02 21:26:42 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/02 21:52:55 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 # include <fcntl.h>
 # include "mlx_int.h"
 # include <X11/extensions/Xrandr.h>
+# include <sys/time.h>
 
 //file headers
 # include "libft.h"

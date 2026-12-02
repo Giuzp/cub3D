@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 11:58:06 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/26 11:58:06 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/02 21:45:39 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/02 21:45:39 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,11 +34,15 @@
 // init mlx
 void	init_mlx(t_config *conf);
 void	init_image(t_config *conf);
+double	time_seconds(void);
 int		get_monitor_size(t_mlx *mlx);
 // loops
 int		render_frame(t_config *conf);
-int		key_hook(int k, t_config *conf);
 int		close_window(t_config *conf);
+// user input
+int		key_press(int k, t_config *conf);
+int		key_release(int k, t_config *conf);
+void	check_movement(t_config *conf, double dt);
 // drawing
 void	put_pixel(t_image *frame, int x, int y, int color);
 void	draw_square(t_image *img, int *pos, int size, int color);

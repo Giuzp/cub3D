@@ -5,12 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 14:37:00 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/27 14:37:09 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/02 21:49:54 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/02 21:50:12 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub.h"
+
+static void	handle_movement(t_config *conf);
 
 /**
  * @brief	Renders the minimap when it is enabled
@@ -33,7 +35,23 @@ int	render_frame(t_config *conf)
 	else
 	{
 		mp_rendered = false;
+		handle_movement(conf);
 		render_game(conf);
 	}
 	return (0);
+}
+
+static void	handle_movement(t_config *conf)
+{
+	double		now;
+	double		dt;
+
+	now = time_seconds();
+	dt = now - conf->last_time;
+	conf->last_time = time_seconds();
+	if (dt < 0.0)
+		dt = 0.0;
+	if (dt > 0.05)
+		dt = 0.05;
+	check_movement(conf, dt);
 }

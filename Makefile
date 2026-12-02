@@ -6,7 +6,7 @@
 #    By: jturrel <jturrel@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/05 16:33:55 by dcresce           #+#    #+#              #
-#    Updated: 2026/12/02 20:06:13 by jturrel          ###   ########.fr        #
+#    Updated: 2026/12/02 21:44:48 by jturrel          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -51,7 +51,8 @@ check_map_is_ok texture_identifiers \
 config_init parsing_helpers
 
 MLX_SRC_DIR = src/mlx/
-MLX = mlx_init mlx_keys mlx_loop mlx_draw mlx_monitor_selection_bonus
+MLX = mlx_init mlx_keys mlx_loop mlx_draw mlx_monitor_selection_bonus \
+player_movement
 
 MINIMAP_DIR = src/minimap/
 MINIMAP = minimap minimap_helpers

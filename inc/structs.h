@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 11:46:34 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/01 14:12:34 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/02 21:24:41 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/02 21:24:51 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,16 @@ typedef struct s_ray
 	double	delta_dist_y;
 	int		side;
 }	t_ray;
+
+typedef struct s_keys
+{
+	bool	forward;
+	bool	backward;
+	bool	strafe_left;
+	bool	strafe_right;
+	bool	turn_left;
+	bool	turn_right;
+}	t_keys;
 
 typedef enum e_id
 {
@@ -120,6 +130,8 @@ typedef struct s_config
 	int			col_c[3];
 	// Player infos
 	t_player	p;
+	t_keys		keys;
+	double		last_time;
 	// mlx image data
 	t_mlx		mlx;
 	// minimap

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 20:48:58 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/26 20:48:58 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/02 21:28:45 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/02 21:28:45 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,12 @@ void	init_image(t_config *conf)
 	}
 	frame->width = conf->mlx.width;
 	frame->height = conf->mlx.height;
+}
+
+double	time_seconds(void)
+{
+	struct timeval	tv;
+
+	gettimeofday(&tv, NULL);
+	return ((double)tv.tv_sec + (double)tv.tv_usec / 1000000.0);
 }

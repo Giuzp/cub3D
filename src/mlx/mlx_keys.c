@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/18 22:35:28 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/18 22:36:07 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/02 21:17:42 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/02 21:17:42 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
  * @param[in]	conf	Config struct with the game state
  * @return		0
  */
-int	key_hook(int k, t_config *conf)
+int	key_press(int k, t_config *conf)
 {
 	if (k == ESC)
 		close_window(conf);
@@ -27,8 +27,43 @@ int	key_hook(int k, t_config *conf)
 		conf->mp.enabled = !conf->mp.enabled;
 	if (!conf->mp.enabled)
 	{
-		//movement and camera padding
+		if (k == KW)
+			conf->keys.forward = true;
+		if (k == KS)
+			conf->keys.backward = true;
+		if (k == KA)
+			conf->keys.strafe_left = true;
+		if (k == KD)
+			conf->keys.strafe_right = true;
+		if (k == LT)
+			conf->keys.turn_left = true;
+		if (k == RT)
+			conf->keys.turn_right = true;
 	}
+	return (0);
+}
+
+/**
+ * @brief	Handles key releases and toggles the minimap
+ *
+ * @param[in]	k		Key code received from mlx
+ * @param[in]	conf	Config struct with the game state
+ * @return		0
+ */
+int	key_release(int k, t_config *conf)
+{
+	if (k == KW)
+		conf->keys.forward = false;
+	if (k == KS)
+		conf->keys.backward = false;
+	if (k == KA)
+		conf->keys.strafe_left = false;
+	if (k == KD)
+		conf->keys.strafe_right = false;
+	if (k == LT)
+		conf->keys.turn_left = false;
+	if (k == RT)
+		conf->keys.turn_right = false;
 	return (0);
 }
 
