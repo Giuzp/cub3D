@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 21:45:39 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/02 21:45:39 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/02 22:07:10 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/02 22:07:10 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ int		close_window(t_config *conf);
 // user input
 int		key_press(int k, t_config *conf);
 int		key_release(int k, t_config *conf);
+int		focus_out(t_config *conf);
 void	check_movement(t_config *conf, double dt);
 // drawing
 void	put_pixel(t_image *frame, int x, int y, int color);

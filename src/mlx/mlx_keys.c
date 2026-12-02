@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 21:17:42 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/02 21:17:42 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/02 22:07:00 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/02 22:07:00 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,18 @@ int	key_release(int k, t_config *conf)
 		conf->keys.turn_left = false;
 	if (k == RT)
 		conf->keys.turn_right = false;
+	return (0);
+}
+
+/**
+ * @brief	Clears held keys when the window loses focus
+ *
+ * @param[in,out]	conf	Config struct containing the key states
+ * @return		0
+ */
+int	focus_out(t_config *conf)
+{
+	ft_bzero(&conf->keys, sizeof(conf->keys));
 	return (0);
 }
 
