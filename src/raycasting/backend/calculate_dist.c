@@ -13,6 +13,7 @@
 #include "cub.h"
 
 static void	init_ray(t_config *conf, t_ray *ray, int i);
+static void	init_side_dist(t_config *conf, t_ray *ray);
 static void	get_wall_face(t_ray *ray, t_column *col);
 
 /**
@@ -24,11 +25,11 @@ static void	get_wall_face(t_ray *ray, t_column *col);
  */
 void	calculate_dist(t_config *conf, t_column *col, int i)
 {
-	(void)col;
 	t_ray	ray;
 
 	ray = (t_ray){0};
 	init_ray(conf, &ray, i);
+	init_side_dist(conf, &ray);
 	run_dda(conf, &ray);
 	if (ray.side == 0)
 		col->distance = ray.side_dist_x - ray.delta_dist_x;
@@ -74,6 +75,26 @@ static void	init_ray(t_config *conf, t_ray *ray, int i)
 		ray->step_y = -1;
 	else
 		ray->step_y = 1;
+}
+
+static void	init_side_dist(t_config *conf, t_ray *ray)
+{
+	if (ray->dir.x == 0.0)
+		ray->side_dist_x = INFINITY;
+	else if (ray->step_x < 0)
+		ray->side_dist_x = (conf->p.pos.x - ray->map_x)
+			* ray->delta_dist_x;
+	else
+		ray->side_dist_x = (ray->map_x + 1.0 - conf->p.pos.x)
+			* ray->delta_dist_x;
+	if (ray->dir.y == 0.0)
+		ray->side_dist_y = INFINITY;
+	else if (ray->step_y < 0)
+		ray->side_dist_y = (conf->p.pos.y - ray->map_y)
+			* ray->delta_dist_y;
+	else
+		ray->side_dist_y = (ray->map_y + 1.0 - conf->p.pos.y)
+			* ray->delta_dist_y;
 }
 
 static void	get_wall_face(t_ray *ray, t_column *col)

@@ -39,7 +39,8 @@ typedef enum e_error
 	E_IMG_FAIL,
 	E_ADDR_FAIL,
 	E_NO_MAP,
-	E_MAP_XXL
+	E_MAP_XXL,
+	E_NUL
 }	t_error;
 
 typedef struct s_exit_code
@@ -68,6 +69,7 @@ typedef struct s_exit_code
 # define HOLE_MAP	"Error! The map has a hole!"
 # define NO_MAP		"Error! No map in file!"
 # define MAP_XXL	"Error! Map too big!"
+# define NUL_BYTE	"Error! NUL byte in scene file!"
 
 // mlx errors
 # define MLX_INIT	"Error! MLX failed to initialize!"

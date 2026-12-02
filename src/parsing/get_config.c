@@ -13,6 +13,7 @@
 #include "cub.h"
 
 static int	check_path(char *path);
+static int	check_file_bytes(int fd, char *path);
 static void	init_camera_plane(t_player *p);
 
 /**
@@ -32,6 +33,7 @@ t_config	*get_config(char *map_path)
 	fd = check_path(map_path);
 	if (fd < 0)
 		clean_exit(E_OPEN, OPEN, NULL, NULL);
+	fd = check_file_bytes(fd, map_path);
 	conf = read_store_cubfile(fd, map_path);
 	map = store_map(fd);
 	validate_map(map, &conf->p);
@@ -72,9 +74,36 @@ static int	check_path(char *path)
 }
 
 /**
- * @brief	Initialize the camera plane
+ * @brief	Reject embedded NUL bytes and reopen the file for parsing
  * 
- * @param[in]	p	Player struct where the camera player is
+ * @param[in]	fd		File descriptor to check and close
+ * @param[in]	path	Scene file to reopen after checking
+ */
+static int	check_file_bytes(int fd, char *path)
+{
+	char	buffer[4096];
+	ssize_t	bytes;
+
+	bytes = read(fd, buffer, sizeof(buffer));
+	while (bytes > 0)
+	{
+		if (ft_memchr(buffer, '\0', (size_t)bytes))
+			close_exit_clean(fd, E_NUL, NUL_BYTE, NULL);
+		bytes = read(fd, buffer, sizeof(buffer));
+	}
+	if (bytes < 0)
+		close_exit_clean(fd, E_OPEN, OPEN, NULL);
+	close(fd);
+	fd = open(path, O_RDONLY);
+	if (fd < 0)
+		clean_exit(E_OPEN, OPEN, NULL, NULL);
+	return (fd);
+}
+
+/**
+ * @brief	Initialize the camera plane from the player direction and FOV
+ *
+ * @param[in,out]	p	Player camera to initialize
  */
 static void	init_camera_plane(t_player *p)
 {
