@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 21:50:29 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/02 21:50:29 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/02 21:56:23 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/02 21:58:08 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,21 +15,24 @@
 static void	get_new_pos(t_config *conf, double *x, double *y, double step);
 static bool	is_floor(t_config *conf, double x, double y);
 static bool	can_walk(t_config *conf, double x, double y);
+static void	rotate_vector(t_vec2 *v, double angle);
 
 void	check_movement(t_config *conf, double dt)
 {
 	double	step;
-	//double	angle;
+	double	angle;
 	double	next_x;
 	double	next_y;
 
 	step = 3.0 * dt;
-	//angle = 2.0 * dt;
+	angle = (conf->keys.turn_right - conf->keys.turn_left) * 2.0 * dt;
 	get_new_pos(conf, &next_x, &next_y, step);
 	if (can_walk(conf, next_x, conf->p.pos.y))
 		conf->p.pos.x = next_x;
 	if (can_walk(conf, conf->p.pos.x, next_y))
 		conf->p.pos.y = next_y;
+	rotate_vector(&conf->p.dir, angle);
+	rotate_vector(&conf->p.plane, angle);
 }
 
 static void	get_new_pos(t_config *conf, double *x, double *y, double step)
@@ -82,4 +85,17 @@ static bool	can_walk(t_config *conf, double x, double y)
 		&& is_floor(conf, x + r, y - r)
 		&& is_floor(conf, x - r, y + r)
 		&& is_floor(conf, x + r, y + r));
+}
+
+static void	rotate_vector(t_vec2 *v, double angle)
+{
+	double	old_x;
+	double	c;
+	double	s;
+
+	old_x = v->x;
+	c = cos(angle);
+	s = sin(angle);
+	v->x = old_x * c - v->y * s;
+	v->y = old_x * s + v->y * c;
 }
