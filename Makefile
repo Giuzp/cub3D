@@ -6,7 +6,7 @@
 #    By: jturrel <jturrel@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/05 16:33:55 by dcresce           #+#    #+#              #
-#    Updated: 2026/12/01 14:11:54 by jturrel          ###   ########.fr        #
+#    Updated: 2026/12/02 20:06:13 by jturrel          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -63,7 +63,7 @@ RAYCAST_DIR = src/raycasting/
 RAYCAST = raycasting 
 
 RAY_BACK_DIR = src/raycasting/backend/
-RAY_BACK = calculate_dist
+RAY_BACK = calculate_dist dda
 
 RAY_FRONT_DIR = src/raycasting/frontend/
 RAY_FRONT = render_column

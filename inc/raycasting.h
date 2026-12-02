@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 11:45:32 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/01 14:12:19 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/02 20:10:50 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/02 20:10:50 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ void	render_game(t_config *conf);
 
 // backend
 void	calculate_dist(t_config *conf, t_column *col, int i);
+void	run_dda(t_config *conf, t_ray *ray);
 
 // frontend
 void	render_column(t_config *conf, t_column *col, int i);
