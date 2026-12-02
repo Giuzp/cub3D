@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 21:28:45 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/02 21:28:45 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/02 22:03:03 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/02 22:03:03 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,11 @@ void	init_image(t_config *conf)
 	frame->height = conf->mlx.height;
 }
 
+/**
+ * @brief	Reads the current wall-clock time in seconds
+ *
+ * @return		Seconds since the Unix epoch, including microseconds
+ */
 double	time_seconds(void)
 {
 	struct timeval	tv;

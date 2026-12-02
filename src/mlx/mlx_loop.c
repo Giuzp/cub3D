@@ -6,7 +6,7 @@
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 21:58:59 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/02 21:59:53 by dcresce          ###   ########.ch       */
+/*   Updated: 2026/12/02 22:02:26 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static void	handle_inputs(t_config *conf);
 
 /**
- * @brief	Renders the minimap when it is enabled
+ * @brief	Updates inputs and renders the game or the enabled minimap
  *
  * @param[in]	conf	Config struct with the minimap state
  * @return		0
@@ -41,6 +41,11 @@ int	render_frame(t_config *conf)
 	return (0);
 }
 
+/**
+ * @brief	Updates frame timing and applies inputs when the minimap is closed
+ *
+ * @param[in,out]	conf	Config struct with timing, input and player states
+ */
 static void	handle_inputs(t_config *conf)
 {
 	double		now;
@@ -48,7 +53,7 @@ static void	handle_inputs(t_config *conf)
 
 	now = time_seconds();
 	dt = now - conf->last_time;
-	conf->last_time = time_seconds();
+	conf->last_time = now;
 	if (dt < 0.0)
 		dt = 0.0;
 	if (dt > 0.05)

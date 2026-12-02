@@ -17,6 +17,12 @@ static bool	is_floor(t_config *conf, double x, double y);
 static bool	can_walk(t_config *conf, double x, double y);
 static void	rotate_vector(t_vec2 *v, double angle);
 
+/**
+ * @brief	Applies held movement keys, wall collisions and camera rotation
+ *
+ * @param[in,out]	conf	Config struct with the player and key states
+ * @param[in]	dt		Elapsed time in seconds since the previous frame
+ */
 void	check_movement(t_config *conf, double dt)
 {
 	double	step;
@@ -35,6 +41,14 @@ void	check_movement(t_config *conf, double dt)
 	rotate_vector(&conf->p.plane, angle);
 }
 
+/**
+ * @brief	Calculates the next position with normalized movement
+ *
+ * @param[in]	conf	Config struct with the player and key states
+ * @param[out]	x		Proposed horizontal position before collision checks
+ * @param[out]	y		Proposed vertical position before collision checks
+ * @param[in]	step	Distance to move in map units
+ */
 static void	get_new_pos(t_config *conf, double *x, double *y, double step)
 {
 	double	forward;
@@ -57,6 +71,14 @@ static void	get_new_pos(t_config *conf, double *x, double *y, double step)
 	*y = conf->p.pos.y + dy * step;
 }
 
+/**
+ * @brief	Checks whether a position is inside a walkable map tile
+ *
+ * @param[in]	conf	Config struct containing the map
+ * @param[in]	x		Horizontal position in map units
+ * @param[in]	y		Vertical position in map units
+ * @return		true for floor or a spawn tile, false otherwise
+ */
 static bool	is_floor(t_config *conf, double x, double y)
 {
 	int	row;
@@ -76,6 +98,14 @@ static bool	is_floor(t_config *conf, double x, double y)
 		|| ft_strchr("NSEW", conf->map[row][col]) != NULL);
 }
 
+/**
+ * @brief	Checks the four corners of the player's collision area
+ *
+ * @param[in]	conf	Config struct containing the map
+ * @param[in]	x		Proposed horizontal position in map units
+ * @param[in]	y		Proposed vertical position in map units
+ * @return		true if all corners are walkable, false otherwise
+ */
 static bool	can_walk(t_config *conf, double x, double y)
 {
 	double	r;
@@ -87,6 +117,12 @@ static bool	can_walk(t_config *conf, double x, double y)
 		&& is_floor(conf, x + r, y + r));
 }
 
+/**
+ * @brief	Rotates a vector while preserving its length
+ *
+ * @param[in,out]	v		Vector to rotate
+ * @param[in]	angle	Rotation in radians, positive turns right on the map
+ */
 static void	rotate_vector(t_vec2 *v, double angle)
 {
 	double	old_x;

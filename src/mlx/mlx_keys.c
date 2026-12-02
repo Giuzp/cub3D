@@ -13,7 +13,7 @@
 #include "cub.h"
 
 /**
- * @brief	Handles key presses and toggles the minimap
+ * @brief	Records held keys and handles exit and minimap controls
  *
  * @param[in]	k		Key code received from mlx
  * @param[in]	conf	Config struct with the game state
@@ -44,7 +44,7 @@ int	key_press(int k, t_config *conf)
 }
 
 /**
- * @brief	Handles key releases and toggles the minimap
+ * @brief	Clears the held state of released movement and rotation keys
  *
  * @param[in]	k		Key code received from mlx
  * @param[in]	conf	Config struct with the game state
