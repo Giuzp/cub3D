@@ -20,6 +20,7 @@ int    init_texture_image(t_config *conf)
             clean_exit(E_ADDR_FAIL, ADDR_FAIL, conf, NULL);
             return (1);
         }
+        i++;
     }
 
     return (0);

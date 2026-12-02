@@ -12,7 +12,7 @@
 
 #include "cub.h"
 
-static void	draw_column(t_config *conf, int i);
+//static void	draw_column(t_config *conf, int i);
 
 /**
  * @brief	Renders one frame of the game
@@ -21,14 +21,17 @@ static void	draw_column(t_config *conf, int i);
  */
 void	render_game(t_config *conf)
 {
-	int	i;
+    draw_background(conf);
+    mlx_put_image_to_window(conf->mlx.mlx,
+        conf->mlx.win, conf->mlx.frame.img, 0, 0);
+/*	int	i;
 
 	i = 0;
 	while (i < conf->mlx.width)
 	{
 		draw_column(conf, i);
 		i++;
-	}
+	}*/
 }
 
 /**
@@ -36,7 +39,7 @@ void	render_game(t_config *conf)
  * 
  * @param[in]	conf	config struct
  * @param[in]	i		column to draw
- */
+ *//*
 static void	draw_column(t_config *conf, int i)
 {
 	t_column	*col;
@@ -55,3 +58,4 @@ static void	draw_column(t_config *conf, int i)
 	//-------------------------------------
 	free(col);
 }
+*/

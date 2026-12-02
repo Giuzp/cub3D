@@ -22,5 +22,9 @@ void	calculate_dist(t_config *conf, t_column *col, int i);
 // frontend
 void	render_column(t_config *conf, t_column *col, int i);
 int     init_texture_image(t_config *conf);
+void    draw_texture(t_image *frame, t_image *texture);
+int     get_pixel(t_image *img, int x, int y);
+void    draw_background(t_config *conf);
+int     rgb_to_color(int *rgb);
 
 #endif
