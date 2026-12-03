@@ -114,6 +114,14 @@ void	count_walkable_tiles(t_config *conf, int i, int j)
 	}
 }
 
+/**
+ * @brief	Allocates an undiscovered grid matching each map row's length
+ *
+ * @param[in]	map	Map whose dimensions the discovery grid will match
+ * @return		The zero-initialized grid, or NULL on allocation failure
+ *
+ * The caller is responsible for freeing the returned array
+ */
 char	**init_discovered(char **map)
 {
 	char	**discovered;

@@ -41,6 +41,13 @@ char	**init_minimap(int width, int height)
 	return (minimap);
 }
 
+/**
+ * @brief	Marks a map tile as discovered if its coordinates are in bounds
+ *
+ * @param[in,out]	conf	Configuration containing the discovery grid
+ * @param[in]	x		Column of the tile to reveal
+ * @param[in]	y		Row of the tile to reveal
+ */
 void	reveal_tile(t_config *conf, int x, int y)
 {
 	if (y < 0 || y >= count_lines(conf->map))

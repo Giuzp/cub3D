@@ -56,6 +56,11 @@ void	draw_square(t_image *img, int *pos, int size, int color)
 	}
 }
 
+/**
+ * @brief	Draws a thick line showing the player's direction on the minimap
+ *
+ * @param[in,out]	conf	Configuration containing the player and frame
+ */
 void	draw_player_direction(t_config *conf)
 {
 	int		pos[2];
