@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 18:43:50 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/03 18:43:50 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/03 20:22:56 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/03 20:23:58 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,8 @@ static void	draw_minimap(t_config *conf)
 					y + conf->mp.offset_y, 0x0087CEEB);
 		}
 	}
-	pos[0] = conf->mlx.width / 2 - 20;
-	pos[1] = conf->mlx.height / 2 - 20;
-	draw_square(&conf->mlx.frame, pos, 40, 0x00FF0000);
+	pos[0] = conf->mlx.width / 2 - 15;
+	pos[1] = conf->mlx.height / 2 - 15;
+	draw_square(&conf->mlx.frame, pos, 30, 0x00FF0000);
+	draw_player_direction(conf);
 }

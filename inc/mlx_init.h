@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 22:07:10 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/02 22:07:10 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/03 20:22:38 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/03 20:22:38 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,5 +47,6 @@ void	check_movement(t_config *conf, double dt);
 // drawing
 void	put_pixel(t_image *frame, int x, int y, int color);
 void	draw_square(t_image *img, int *pos, int size, int color);
+void	draw_player_direction(t_config *conf);
 
 #endif

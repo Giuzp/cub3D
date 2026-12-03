@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 20:49:07 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/26 20:49:07 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/03 20:24:30 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/03 20:24:30 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,25 @@ void	draw_square(t_image *img, int *pos, int size, int color)
 			put_pixel(img, pos[0] + j, pos[1] + i, color);
 			j++;
 		}
+		i++;
+	}
+}
+
+void	draw_player_direction(t_config *conf)
+{
+	int		pos[2];
+	int		i;
+	int		cx;
+	int		cy;
+
+	cx = conf->mlx.width / 2;
+	cy = conf->mlx.height / 2;
+	i = 0;
+	while (i <= 40)
+	{
+		pos[0] = (int)(cx + conf->p.dir.x * i) - 1;
+		pos[1] = (int)(cy + conf->p.dir.y * i) - 1;
+		draw_square(&conf->mlx.frame, pos, 3, 0x00FF0000);
 		i++;
 	}
 }
