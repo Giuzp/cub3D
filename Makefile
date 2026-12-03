@@ -28,6 +28,10 @@ CC 			= gcc
 RM 			= rm -f
 CFLAGS 		= -Wall -Wextra -Werror -std=c99 -D_POSIX_C_SOURCE=200809L -g #-fsanitize=address
 
+#Valgrind
+MAP ?= maps/test.cub
+VALGRIND_FLAGS ?= --track-origins=yes --leak-check=full --show-leak-kinds=all
+
 #mlx
 MLX_DIR = minilibx
 MLX_LIB = $(MLX_DIR)/libmlx.a
@@ -129,5 +133,8 @@ fclean: clean
 	@echo -e "$(RED)✗ $(NAME) removed$(RESET)"
 
 re: fclean all
+
+valgrind: $(NAME) minilibx.supp
+	valgrind $(VALGRIND_FLAGS) --suppressions=minilibx.supp ./$(NAME) "$(MAP)"
 
 .PHONY : all clean fclean re valgrind
