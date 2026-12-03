@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   settings.json                                      :+:      :+:    :+:   */
+/*   validate_map_helpers.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 21:08:37 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/26 21:08:37 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/03 18:29:09 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/03 18:29:15 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,4 +112,26 @@ void	count_walkable_tiles(char **map, int i, int j)
 			clean_exit(E_MAP_XXL, MAP_XXL, NULL, NULL);
 		}
 	}
+}
+
+char	**init_discovered(char **map)
+{
+	char	**discovered;
+	int		y;
+
+	discovered = ft_calloc(count_lines(map) + 1, sizeof(char *));
+	if (!discovered)
+		return (NULL);
+	y = 0;
+	while (map[y])
+	{
+		discovered[y] = ft_calloc(ft_strlen(map[y]) + 1, sizeof(char));
+		if (!discovered[y])
+		{
+			free_split(discovered);
+			return (NULL);
+		}
+		y++;
+	}
+	return (discovered);
 }

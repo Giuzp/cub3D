@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 21:43:26 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/24 21:43:26 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/03 18:35:00 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/03 18:35:00 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,5 +19,6 @@
 //functions
 void	render_minimap(t_config *conf);
 char	**init_minimap(int width, int height);
+void	reveal_tile(t_config *conf, int x, int y);
 
 #endif

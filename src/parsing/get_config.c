@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 13:34:19 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/01 13:37:28 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/03 18:35:44 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/03 18:36:12 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,10 @@ t_config	*get_config(char *map_path)
 	conf->p.pos.y += 0.5;
 	init_camera_plane(&conf->p);
 	conf->map = map;
+	conf->mp.discovered = init_discovered(conf->map);
+	if (!conf->mp.discovered)
+		clean_exit(E_MALLOC, MALLOC, conf, NULL);
+	reveal_tile(conf, conf->p.pos.x, conf->p.pos.y);
 	close(fd);
 	return (conf);
 }

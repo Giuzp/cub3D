@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 21:40:56 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/24 21:41:23 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/03 18:32:44 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/03 18:34:45 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,4 +39,13 @@ char	**init_minimap(int width, int height)
 		y++;
 	}
 	return (minimap);
+}
+
+void	reveal_tile(t_config *conf, int x, int y)
+{
+	if (y < 0 || y >= count_lines(conf->map))
+		return ;
+	if (x < 0 || x >= (int)ft_strlen(conf->map[y]))
+		return ;
+	conf->mp.discovered[y][x] = 1;
 }

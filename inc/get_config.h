@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 11:50:33 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/01 11:50:33 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/03 18:29:29 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/03 18:29:34 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,4 +44,5 @@ int			count_lines(char **map);		//count lines in map
 char		**dup_array(char **array);		//duplicates the map for flood fill
 bool		check_for_missing_spots(char **map, int *x, int *y);
 void		count_walkable_tiles(char **map, int i, int j);
+char		**init_discovered(char **map);
 #endif
