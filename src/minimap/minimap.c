@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 11:53:34 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/01 11:53:34 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/03 18:43:50 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/03 18:43:50 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,8 @@ static void	generate_minimap_buffer(t_config *conf, t_vec2 *pos)
 			map_x = (int)floor(pos->x + (double)(x - conf->mp.width / 2) / TS);
 			if (map_x < 0 || map_y < 0 || map_y >= map_size[0]
 				|| map_x >= map_size[1])
+				conf->mp.minimap[y][x] = ' ';
+			else if (!conf->mp.discovered[map_y][map_x])
 				conf->mp.minimap[y][x] = ' ';
 			else
 				conf->mp.minimap[y][x] = conf->map[map_y][map_x];

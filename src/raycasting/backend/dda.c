@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   raycasting.h                                       :+:      :+:    :+:   */
+/*   dda.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 20:15:05 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/02 20:15:28 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/03 18:41:57 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/03 18:42:12 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ void	run_dda(t_config *conf, t_ray *ray)
 			ray->side_dist_y += ray->delta_dist_y;
 			ray->side = 1;
 		}
+		reveal_tile(conf, ray->map_x, ray->map_y);
 		if (!is_inside_map(conf->map, ray->map_x, ray->map_y))
 			clean_exit(E_OPEN_MAP, OPEN_MAP, conf, NULL);
 		if (conf->map[ray->map_y][ray->map_x] == '1')

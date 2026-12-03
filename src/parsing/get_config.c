@@ -6,7 +6,7 @@
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:35:44 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/03 18:36:12 by dcresce          ###   ########.ch       */
+/*   Updated: 2026/12/03 18:40:31 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ t_config	*get_config(char *map_path)
 	conf->mp.discovered = init_discovered(conf->map);
 	if (!conf->mp.discovered)
 		clean_exit(E_MALLOC, MALLOC, conf, NULL);
-	reveal_tile(conf, conf->p.pos.x, conf->p.pos.y);
+	reveal_tile(conf, (int)conf->p.pos.x, (int)conf->p.pos.y);
 	close(fd);
 	return (conf);
 }

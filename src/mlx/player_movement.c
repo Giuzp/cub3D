@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 21:56:23 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/02 21:58:08 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/03 18:41:05 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/03 18:41:05 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ void	check_movement(t_config *conf, double dt)
 		conf->p.pos.x = next_x;
 	if (can_walk(conf, conf->p.pos.x, next_y))
 		conf->p.pos.y = next_y;
+	reveal_tile(conf, (int)conf->p.pos.x, (int)conf->p.pos.y);
 	rotate_vector(&conf->p.dir, angle);
 	rotate_vector(&conf->p.plane, angle);
 }
