@@ -72,7 +72,8 @@ static char	*set_line(char *line)
 	{
 		i++;
 		rest = NULL;
-		rest = ft_substr(line, i, (ft_strlen(line) - i));
+		if (line[i])
+			rest = ft_substr(line, i, (ft_strlen(line) - i));
 	}
 	else
 		rest = NULL;
