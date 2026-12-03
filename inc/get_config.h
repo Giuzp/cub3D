@@ -38,11 +38,11 @@ int			check_all_id(t_check_id *id);
 bool		check_color_commas(char *str);
 
 //Map store and validation
-char		**store_map(int fd);			//store the map from the .cub file
-void		validate_map(char **map, t_player *p);	//check map
+char		**store_map(int fd, t_config *conf);
+void		validate_map(t_config *conf);	//check map
 int			count_lines(char **map);		//count lines in map
 char		**dup_array(char **array);		//duplicates the map for flood fill
 bool		check_for_missing_spots(char **map, int *x, int *y);
-void		count_walkable_tiles(char **map, int i, int j);
+void		count_walkable_tiles(t_config *conf, int i, int j);
 char		**init_discovered(char **map);
 #endif

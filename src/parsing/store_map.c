@@ -12,8 +12,8 @@
 
 #include "cub.h"
 
-static char	*get_map_in_one_string(int fd);
-static void	check_for_empty_lines(char *map_ol);
+static char	*get_map_in_one_string(int fd, t_config *conf);
+static void	check_for_empty_lines(char *map_ol, t_config *conf);
 
 /**
  * @brief	Stores the map layout in an array
@@ -23,25 +23,25 @@ static void	check_for_empty_lines(char *map_ol);
  * 
  * The caller is responsible for freeing the returned array
  */
-char	**store_map(int fd)
+char	**store_map(int fd, t_config *conf)
 {
 	char	**map;
 	char	*map_one_liner;
 	char	*temp;
 
-	temp = get_map_in_one_string(fd);
+	temp = get_map_in_one_string(fd, conf);
 	if (!temp)
-		clean_exit(E_MALLOC, MALLOC, NULL, NULL);
+		clean_exit(E_MALLOC, MALLOC, conf, NULL);
 	map_one_liner = ft_strtrim(temp, "\n");
 	free(temp);
 	if (!map_one_liner)
-		clean_exit(E_MALLOC, MALLOC, NULL, NULL);
+		clean_exit(E_MALLOC, MALLOC, conf, NULL);
 	temp = NULL;
-	check_for_empty_lines(map_one_liner);
+	check_for_empty_lines(map_one_liner, conf);
 	map = ft_split(map_one_liner, '\n');
 	free(map_one_liner);
 	if (!map)
-		clean_exit(E_MALLOC, MALLOC, NULL, NULL);
+		clean_exit(E_MALLOC, MALLOC, conf, NULL);
 	map_one_liner = NULL;
 	return (map);
 }
@@ -54,7 +54,7 @@ char	**store_map(int fd)
  * 
  * The caller is responsible for freeing the returned string
  */
-static char	*get_map_in_one_string(int fd)
+static char	*get_map_in_one_string(int fd, t_config *conf)
 {
 	char	*temp;
 	char	*line;
@@ -62,10 +62,12 @@ static char	*get_map_in_one_string(int fd)
 
 	new_line = gnl(fd);
 	if (!new_line)
-		clean_exit(E_NO_MAP, NO_MAP, NULL, NULL);
-	line = ft_strdup("");
-	if (!line)
-		clean_exit(E_MALLOC, MALLOC, NULL, NULL);
+	{
+		close(fd);
+		clean_exit(E_NO_MAP, NO_MAP, conf, NULL);
+	}
+	line = new_line;
+	new_line = gnl(fd);
 	while (new_line)
 	{
 		temp = line;
@@ -86,7 +88,7 @@ static char	*get_map_in_one_string(int fd)
  * 
  * @param[in]	map_ol	The map on one line
  */
-static void	check_for_empty_lines(char *map_ol)
+static void	check_for_empty_lines(char *map_ol, t_config *conf)
 {
 	int	i;
 
@@ -98,7 +100,10 @@ static void	check_for_empty_lines(char *map_ol)
 			if (i < (int)ft_strlen(map_ol))
 			{
 				if (map_ol[i + 1] == '\n')
-					clean_exit(E_EMPTY_L, EMPTY_L, NULL, NULL);
+				{
+					free(map_ol);
+					clean_exit(E_EMPTY_L, EMPTY_L, conf, NULL);
+				}
 			}
 		}
 		i++;

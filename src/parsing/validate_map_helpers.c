@@ -46,7 +46,7 @@ char	**dup_array(char **array)
 	len = count_lines(array);
 	dup = ft_calloc(sizeof(char *), len + 1);
 	if (!dup)
-		clean_exit(E_MALLOC, MALLOC, NULL, NULL);
+		return (NULL);
 	i = -1;
 	while (array[++i])
 	{
@@ -55,7 +55,7 @@ char	**dup_array(char **array)
 		if (!dup[i])
 		{
 			free_split(dup);
-			clean_exit(E_MALLOC, MALLOC, NULL, NULL);
+			return (NULL);
 		}
 		while (array[i][++j])
 			dup[i][j] = array[i][j];
@@ -99,17 +99,17 @@ bool	check_for_missing_spots(char **map, int *x, int *y)
  * @param[in]	i	Row of the tile
  * @param[in]	j	Column of the tile
  */
-void	count_walkable_tiles(char **map, int i, int j)
+void	count_walkable_tiles(t_config *conf, int i, int j)
 {
 	static int	walkable = 0;
 
-	if (ft_strchr("0NSEW", map[i][j]))
+	if (ft_strchr("0NSEW", conf->map[i][j]))
 	{
 		walkable++;
 		if (walkable > MAX_WALKABLE_TILES)
 		{
 			walkable = 0;
-			clean_exit(E_MAP_XXL, MAP_XXL, NULL, NULL);
+			clean_exit(E_MAP_XXL, MAP_XXL, conf, NULL);
 		}
 	}
 }

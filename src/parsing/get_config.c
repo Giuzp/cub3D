@@ -28,24 +28,21 @@ t_config	*get_config(char *map_path)
 {
 	t_config	*conf;
 	int			fd;
-	char		**map;
 
 	fd = check_path(map_path);
 	if (fd < 0)
 		clean_exit(E_OPEN, OPEN, NULL, NULL);
 	fd = check_file_bytes(fd, map_path);
 	conf = read_store_cubfile(fd, map_path);
-	map = store_map(fd);
-	validate_map(map, &conf->p);
+	conf->map = store_map(fd, conf);
+	validate_map(conf);
 	conf->p.pos.x += 0.5;
 	conf->p.pos.y += 0.5;
 	init_camera_plane(&conf->p);
-	conf->map = map;
 	conf->mp.discovered = init_discovered(conf->map);
 	if (!conf->mp.discovered)
 		clean_exit(E_MALLOC, MALLOC, conf, NULL);
 	reveal_tile(conf, (int)conf->p.pos.x, (int)conf->p.pos.y);
-	close(fd);
 	return (conf);
 }
 
