@@ -47,6 +47,6 @@ void	check_movement(t_config *conf, double dt);
 // drawing
 void	put_pixel(t_image *frame, int x, int y, int color);
 void	draw_square(t_image *img, int *pos, int size, int color);
-void	draw_player_direction(t_config *conf);
+void	draw_player_marker(t_config *conf);
 
 #endif

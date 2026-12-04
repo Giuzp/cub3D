@@ -81,7 +81,6 @@ static void	draw_minimap(t_config *conf)
 {
 	int	x;
 	int	y;
-	int	pos[2];
 
 	y = -1;
 	while (conf->mp.minimap[++y])
@@ -100,8 +99,5 @@ static void	draw_minimap(t_config *conf)
 					y + conf->mp.offset_y, 0x0087CEEB);
 		}
 	}
-	pos[0] = conf->mlx.width / 2 - 15;
-	pos[1] = conf->mlx.height / 2 - 15;
-	draw_square(&conf->mlx.frame, pos, 30, 0x00FF0000);
-	draw_player_direction(conf);
+	draw_player_marker(conf);
 }

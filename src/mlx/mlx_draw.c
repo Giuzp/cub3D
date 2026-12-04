@@ -5,12 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 20:24:30 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/03 20:24:30 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/04 19:18:08 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/04 19:18:23 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub.h"
+
+static void	draw_player_row(t_config *conf, int y);
 
 /**
  * @brief	Draws a pixel to the window
@@ -57,25 +59,44 @@ void	draw_square(t_image *img, int *pos, int size, int color)
 }
 
 /**
- * @brief	Draws a thick line showing the player's direction on the minimap
+ * @brief	Draws a filled triangle pointing in the player's viewing direction
  *
  * @param[in,out]	conf	Configuration containing the player and frame
  */
-void	draw_player_direction(t_config *conf)
+void	draw_player_marker(t_config *conf)
 {
-	int		pos[2];
-	int		i;
-	int		cx;
-	int		cy;
+	int	y;
 
-	cx = conf->mlx.width / 2;
-	cy = conf->mlx.height / 2;
-	i = 0;
-	while (i <= 40)
+	y = -20;
+	while (y <= 20)
 	{
-		pos[0] = (int)(cx + conf->p.dir.x * i) - 1;
-		pos[1] = (int)(cy + conf->p.dir.y * i) - 1;
-		draw_square(&conf->mlx.frame, pos, 3, 0x00FF0000);
-		i++;
+		draw_player_row(conf, y);
+		y++;
+	}
+}
+
+/**
+ * @brief	Fills one row of the player triangle using local direction axes
+ *
+ * @param[in,out]	conf	Configuration containing the player and frame
+ * @param[in]	y		Row relative to the center of the marker
+ */
+static void	draw_player_row(t_config *conf, int y)
+{
+	int		x;
+	double	forward;
+	double	sideways;
+
+	x = -20;
+	while (x <= 20)
+	{
+		forward = x * conf->p.dir.x + y * conf->p.dir.y;
+		sideways = -x * conf->p.dir.y + y * conf->p.dir.x;
+		if (forward >= -10 && forward <= 20
+			&& fabs(sideways) <= (20 - forward) * 0.5)
+			put_pixel(&conf->mlx.frame,
+				conf->mp.offset_x + conf->mp.width / 2 + x,
+				conf->mp.offset_y + conf->mp.height / 2 + y, 0x00FF0000);
+		x++;
 	}
 }
