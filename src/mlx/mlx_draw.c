@@ -92,8 +92,9 @@ static void	draw_player_row(t_config *conf, int y)
 	{
 		forward = x * conf->p.dir.x + y * conf->p.dir.y;
 		sideways = -x * conf->p.dir.y + y * conf->p.dir.x;
-		if (forward >= -10 && forward <= 20
-			&& fabs(sideways) <= (20 - forward) * 0.5)
+		if (forward >= -ceil(0.2 * TS) && forward <= 20
+			&& fabs(sideways) <= (20 - forward)
+			* 15 / (20 + ceil(0.2 * TS)))
 			put_pixel(&conf->mlx.frame,
 				conf->mp.offset_x + conf->mp.width / 2 + x,
 				conf->mp.offset_y + conf->mp.height / 2 + y, 0x00FF0000);
