@@ -5,52 +5,48 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 21:39:05 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/29 21:39:17 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/04 19:23:09 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/04 19:30:02 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub.h"
 
-static void	draw_column(t_config *conf, int i);
-
-/**
- * @brief	Renders one frame of the game
- * 
- * @param[in]	conf	config struct
- */
-void	render_game(t_config *conf)
+void render_game(t_config *conf)
 {
-	int	i;
+    t_column    column;
+    int         x;
 
-	i = 0;
-	while (i < conf->mlx.width)
-	{
-		draw_column(conf, i);
-		i++;
-	}
+    draw_background(conf);
+    column = (t_column){0};
+	x = 0;
+    while (x < conf->mlx.frame.width)
+    {
+        calculate_dist(conf, &column, x);
+        draw_column(conf, x, column);
+        x++;
+    }
+    mlx_put_image_to_window(conf->mlx.mlx,
+        conf->mlx.win, conf->mlx.frame.img, 0, 0);
 }
 
-/**
- * @brief	Draws one column of the frame
- * 
- * @param[in]	conf	config struct
- * @param[in]	i		column to draw
- */
-static void	draw_column(t_config *conf, int i)
+/*
+void render_game(t_config *conf)
 {
-	t_column	col;
+    t_column    column;
+    int         x;
 
-	col = (t_column){0};
-	//-------------------------------------
-	// CALCULATE COLUMN
-	calculate_dist(conf, &col, i);
-	// END OF CALCULATE COLUMN
-	//-------------------------------------
-
-	//-------------------------------------
-	// RENDER COLUMN
-	//render_column(conf, col, i);
-	// END OF RENDER COLUMN
-	//-------------------------------------
+    draw_background(conf);
+    column.texture_id = E_NO;
+    x = 0;
+    while (x < conf->mlx.frame.width)
+    {
+        column.distance = 1.0 + (double)x / 400;
+        column.wall_x = (double)(x % 400) / 400;
+        draw_column(conf, x, column);
+        x++;
+    }
+    mlx_put_image_to_window(conf->mlx.mlx,
+        conf->mlx.win, conf->mlx.frame.img, 0, 0);
 }
+*/

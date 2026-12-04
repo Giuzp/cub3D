@@ -42,6 +42,7 @@ static void	start_game(t_config *conf)
 {
 	init_mlx(conf);
 	init_image(conf);
+	init_texture_image(conf); // if no, clean config
 	mlx_put_image_to_window(conf->mlx.mlx, conf->mlx.win,
 		conf->mlx.frame.img, 0, 0);
 	mlx_hook(conf->mlx.win, KeyPress, KeyPressMask, key_press, conf);

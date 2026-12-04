@@ -88,6 +88,15 @@ typedef struct s_image
 	int		endian;
 }	t_image;
 
+typedef struct s_projection
+{
+    double     line_height;
+    double     wall_start;
+    int     draw_start;
+    int     draw_end;
+    int     tex_x;
+}   t_projection;
+
 typedef struct s_mlx
 {
 	int		height;
@@ -95,6 +104,7 @@ typedef struct s_mlx
 	void	*mlx;
 	void	*win;
 	t_image	frame;
+	t_image textures[4];
 }	t_mlx;
 
 typedef struct s_minimap

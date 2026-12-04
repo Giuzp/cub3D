@@ -26,7 +26,7 @@ SRCS_DIR 	= ./
 OBJS_DIR 	= obj/
 CC 			= gcc
 RM 			= rm -f
-CFLAGS 		= -Wall -Wextra -Werror -std=c99 -D_POSIX_C_SOURCE=200809L -g #-fsanitize=address
+CFLAGS 		= -Wall -Wextra -Werror -std=c99 -D_POSIX_C_SOURCE=200809L -g -fsanitize=address
 
 #Valgrind
 MAP ?= maps/test.cub
@@ -71,7 +71,11 @@ RAY_BACK_DIR = src/raycasting/backend/
 RAY_BACK = calculate_dist dda
 
 RAY_FRONT_DIR = src/raycasting/frontend/
-RAY_FRONT = render_column
+RAY_FRONT = render_column \
+init_texture_image \
+getpixel \
+draw_background \
+draw_column \
 
 SRC_FILES += $(MAIN)
 SRC_FILES += $(addprefix $(PARS_DIR),$(PARS))
