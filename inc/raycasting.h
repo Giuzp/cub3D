@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/04 21:54:14 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/04 21:54:27 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/05 00:24:58 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/05 00:24:58 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define RAYCASTING_H
 
 # define FOV_DEG 66.0
-# define FOV_REFERENCE_ASPECT (1920.0 / 1080.0)
+# define FOV_REFERENCE_ASPECT 1.7777777777777778
 
 // render
 void	render_game(t_config *conf);
