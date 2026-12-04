@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/04 21:21:14 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/04 21:21:29 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/04 21:54:57 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/04 21:55:47 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,12 +90,12 @@ typedef struct s_image
 
 typedef struct s_projection
 {
-    double     line_height;
-    double     wall_start;
-    int     draw_start;
-    int     draw_end;
-    int     tex_x;
-}   t_projection;
+	double	line_height;
+	double	wall_start;
+	int		draw_start;
+	int		draw_end;
+	int		tex_x;
+}	t_projection;
 
 typedef struct s_mlx
 {
@@ -104,7 +104,7 @@ typedef struct s_mlx
 	void	*mlx;
 	void	*win;
 	t_image	frame;
-	t_image textures[4];
+	t_image	textures[4];
 }	t_mlx;
 
 typedef struct s_minimap
