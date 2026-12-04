@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 22:39:15 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/26 22:39:19 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/05 00:22:04 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/05 00:22:11 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,31 +50,31 @@ typedef struct s_exit_code
 }	t_exit_code;
 
 //define message for the errors
-# define MALLOC		"Error! Failed malloc!"
-# define ARGS		"Error! Wrong number of argument!"
-# define EXT		"Error! Wrong file extension!"
-# define OPEN		"Error! Scene file doesn't exist or can't be open!"
-# define EMPTY 		"Error! Empty file!"
-# define PATH_M		"Error! Missing path in scene file!"
-# define PATH_W		"Error! Path file doesn't exist or can't be open!"
-# define COL_M		"Error! Missing color in scene file!"
-# define COL_W		"Error! Wrong color in scene file!"
-# define WRO_O 		"Error! Wrong order or missing identifier!"
-# define SCENE_W	"Error! Unidentified identifier in scene file!"
-# define CHAR_UN	"Error! Unknown char in the map!"
-# define MULT_P		"Error! Multiple players in map!"
-# define NO_P		"Error! No player in the map!"
-# define EMPTY_L	"Error! Empty line in map!"
-# define OPEN_MAP	"Error! The map is open!"
-# define HOLE_MAP	"Error! The map has a hole!"
-# define NO_MAP		"Error! No map in file!"
-# define MAP_XXL	"Error! Map too big!"
-# define NUL_BYTE	"Error! NUL byte in scene file!"
+# define MALLOC		"Error!\nFailed malloc!"
+# define ARGS		"Error!\nWrong number of argument!"
+# define EXT		"Error!\nWrong file extension!"
+# define OPEN		"Error!\nScene file doesn't exist or can't be open!"
+# define EMPTY 		"Error!\nEmpty file!"
+# define PATH_M		"Error!\nMissing path in scene file!"
+# define PATH_W		"Error!\nPath file doesn't exist or can't be open!"
+# define COL_M		"Error!\nMissing color in scene file!"
+# define COL_W		"Error!\nWrong color in scene file!"
+# define WRO_O 		"Error!\nWrong order or missing identifier!"
+# define SCENE_W	"Error!\nUnidentified identifier in scene file!"
+# define CHAR_UN	"Error!\nUnknown char in the map!"
+# define MULT_P		"Error!\nMultiple players in map!"
+# define NO_P		"Error!\nNo player in the map!"
+# define EMPTY_L	"Error!\nEmpty line in map!"
+# define OPEN_MAP	"Error!\nThe map is open!"
+# define HOLE_MAP	"Error!\nThe map has a hole!"
+# define NO_MAP		"Error!\nNo map in file!"
+# define MAP_XXL	"Error!\nMap too big!"
+# define NUL_BYTE	"Error!\nNUL byte in scene file!"
 
 // mlx errors
-# define MLX_INIT	"Error! MLX failed to initialize!"
-# define WIN_FAIL	"Error! Failed to create MLX window!"
-# define IMG_FAIL	"Error! Failed to create MLX image!"
-# define ADDR_FAIL	"Error! Failed to access image pixel data!"
+# define MLX_INIT	"Error!\nMLX failed to initialize!"
+# define WIN_FAIL	"Error!\nFailed to create MLX window!"
+# define IMG_FAIL	"Error!\nFailed to create MLX image!"
+# define ADDR_FAIL	"Error!\nFailed to access image pixel data!"
 
 #endif
