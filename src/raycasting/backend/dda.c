@@ -5,19 +5,19 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 18:41:57 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/03 18:42:12 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/04 21:41:21 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/04 21:41:21 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub.h"
 
-static bool	is_inside_map(char **map, int x, int y);
+static bool	is_inside_map(t_config *conf, int x, int y);
 
 /**
- * @brief	Runs the DDA to find the first wall to hit
+ * @brief	Traverses grid cells to the first wall and reveals visited tiles
  * 
- * @param[in]	conf	config struct
+ * @param[in,out]	conf	Map, cached dimensions and discovery grid
  * @param[in,out]	ray	Traversal state updated until the first wall hit
  */
 void	run_dda(t_config *conf, t_ray *ray)
@@ -36,31 +36,27 @@ void	run_dda(t_config *conf, t_ray *ray)
 			ray->side_dist_y += ray->delta_dist_y;
 			ray->side = 1;
 		}
-		reveal_tile(conf, ray->map_x, ray->map_y);
-		if (!is_inside_map(conf->map, ray->map_x, ray->map_y))
+		if (!is_inside_map(conf, ray->map_x, ray->map_y))
 			clean_exit(E_OPEN_MAP, OPEN_MAP, conf, NULL);
+		reveal_tile(conf, ray->map_x, ray->map_y);
 		if (conf->map[ray->map_y][ray->map_x] == '1')
 			return ;
 	}
 }
 
 /**
- * @brief	Checks if the cell is inside the map
+ * @brief	Checks cached row bounds and rejects void spaces
  * 
- * @param[in]	map	the map of the game
- * @param[in]	x	x coordinate of the cell
- * @param[in]	y	y coordinate of the cell
+ * @param[in]	conf	Configuration containing the map and cached dimensions
+ * @param[in]	x		Column of the cell
+ * @param[in]	y		Row of the cell
  * @return		True if the cell exists and is not a void space
  */
-static bool	is_inside_map(char **map, int x, int y)
+static bool	is_inside_map(t_config *conf, int x, int y)
 {
-	if (x < 0 || y < 0)
+	if (y < 0 || y >= conf->map_h)
 		return (false);
-	if (y >= count_lines(map))
+	if (x < 0 || x >= conf->map_w[y])
 		return (false);
-	if (x >= (int)ft_strlen(map[y]))
-		return (false);
-	if (map[y][x] == ' ')
-		return (false);
-	return (true);
+	return (conf->map[y][x] != ' ');
 }

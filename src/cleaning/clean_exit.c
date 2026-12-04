@@ -5,15 +5,16 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 11:07:33 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/26 11:14:08 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/04 21:49:19 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/04 21:49:19 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub.h"
 #include <string.h>
 
-void destroy_textures(t_mlx *mlx);
+void	destroy_textures(t_mlx *mlx);
+
 /**
  * @brief	Cleans the config and exit code structs and exits with the correct
  * 			message and exit code
@@ -51,6 +52,7 @@ void	clean_config(t_config *config)
 	clean_mlx(&config->mlx);
 	if (config->map)
 		free_split(config->map);
+	free(config->map_w);
 	clean_minimap(&config->mp);
 	free_and_null(&config->path_no);
 	free_and_null(&config->path_so);
@@ -95,16 +97,16 @@ void	clean_minimap(t_minimap *mp)
 		free_split(mp->minimap);
 }
 
-void destroy_textures(t_mlx *mlx)
+void	destroy_textures(t_mlx *mlx)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    while (i < 4)
-    {
-        if (mlx->textures[i].img)
-            mlx_destroy_image(mlx->mlx, mlx->textures[i].img);
-        ft_bzero(&mlx->textures[i], sizeof(t_image));
-        i++;
-    }
+	i = 0;
+	while (i < 4)
+	{
+		if (mlx->textures[i].img)
+			mlx_destroy_image(mlx->mlx, mlx->textures[i].img);
+		ft_bzero(&mlx->textures[i], sizeof(t_image));
+		i++;
+	}
 }

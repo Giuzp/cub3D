@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 18:35:44 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/03 18:40:31 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/04 21:22:57 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/04 21:24:40 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,14 @@
 
 static int	check_path(char *path);
 static int	check_file_bytes(int fd, char *path);
+static void	init_map_dimensions(t_config *conf);
 static void	init_camera_plane(t_player *p);
 
 /**
- * @brief	Loads the map configuration from a .cub file
+ * @brief	Loads and validates a scene, then initializes map and player data
  *
  * @param[in]	map_path	Path to the .cub map file
- * @return		A newly allocated configuration on success, NULL on failure
+ * @return		An allocated configuration; exits after cleanup on failure
  *
  * The caller is responsible for freeing the returned configuration
  */
@@ -36,6 +37,7 @@ t_config	*get_config(char *map_path)
 	conf = read_store_cubfile(fd, map_path);
 	conf->map = store_map(fd, conf);
 	validate_map(conf);
+	init_map_dimensions(conf);
 	conf->p.pos.x += 0.5;
 	conf->p.pos.y += 0.5;
 	init_camera_plane(&conf->p);
@@ -47,12 +49,12 @@ t_config	*get_config(char *map_path)
 }
 
 /**
- * @brief	Check if the given path to the map file is correct
+ * @brief	Checks the .cub extension and opens the scene for reading
  * 
  * @param[in]	path	The given path to the map
- * @return		The fd of the map file
- * 
- * The fd will be -1 in case of error
+ * @return		A readable file descriptor, or -1 if opening fails
+ *
+ * Exits if the file extension is missing or invalid
  */
 static int	check_path(char *path)
 {
@@ -100,6 +102,29 @@ static int	check_file_bytes(int fd, char *path)
 	if (fd < 0)
 		clean_exit(E_OPEN, OPEN, NULL, NULL);
 	return (fd);
+}
+
+/**
+ * @brief	Caches the map height and the width of each individual row
+ *
+ * @param[in,out]	conf	Configuration containing the finalized map
+ *
+ * Allocates map_w, owned by conf; exits after cleanup on allocation failure
+ */
+static void	init_map_dimensions(t_config *conf)
+{
+	int	y;
+
+	conf->map_h = count_lines(conf->map);
+	conf->map_w = ft_calloc(conf->map_h, sizeof(int));
+	if (!conf->map_w)
+		clean_exit(E_MALLOC, MALLOC, conf, NULL);
+	y = 0;
+	while (y < conf->map_h)
+	{
+		conf->map_w[y] = ft_strlen(conf->map[y]);
+		y++;
+	}
 }
 
 /**

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 21:24:41 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/02 21:24:51 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/04 21:21:14 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/04 21:21:29 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,8 +128,10 @@ typedef struct s_textures
 
 typedef struct s_config
 {
-	// map layout
+	// Map layout, row count and individually cached row widths
 	char		**map;
+	int			map_h;
+	int			*map_w;
 	// path to the texture files
 	char		*path_no;
 	char		*path_so;
