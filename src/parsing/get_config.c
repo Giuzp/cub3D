@@ -15,7 +15,6 @@
 static int	check_path(char *path);
 static int	check_file_bytes(int fd, char *path);
 static void	init_map_dimensions(t_config *conf);
-static void	init_camera_plane(t_player *p);
 
 /**
  * @brief	Loads and validates a scene, then initializes map and player data
@@ -40,7 +39,6 @@ t_config	*get_config(char *map_path)
 	init_map_dimensions(conf);
 	conf->p.pos.x += 0.5;
 	conf->p.pos.y += 0.5;
-	init_camera_plane(&conf->p);
 	conf->mp.discovered = init_discovered(conf->map);
 	if (!conf->mp.discovered)
 		clean_exit(E_MALLOC, MALLOC, conf, NULL);
@@ -128,15 +126,15 @@ static void	init_map_dimensions(t_config *conf)
 }
 
 /**
- * @brief	Initialize the camera plane from the player direction and FOV
+ * @brief	Initializes the camera plane after viewport dimensions are selected
  *
- * @param[in,out]	p	Player camera to initialize
+ * @param[in,out]	conf	Player direction, viewport size and camera plane
  */
-static void	init_camera_plane(t_player *p)
+void	init_camera_plane(t_config *conf)
 {
 	double	plane_len;
 
-	plane_len = tan(FOV_DEG * 3.14159265358979323846 / 360.0);
-	p->plane.x = -p->dir.y * plane_len;
-	p->plane.y = p->dir.x * plane_len;
+	plane_len = get_plane_length(conf->mlx.width, conf->mlx.height);
+	conf->p.plane.x = -conf->p.dir.y * plane_len;
+	conf->p.plane.y = conf->p.dir.x * plane_len;
 }

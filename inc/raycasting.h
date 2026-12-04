@@ -14,11 +14,14 @@
 # define RAYCASTING_H
 
 # define FOV_DEG 66.0
+# define FOV_REFERENCE_ASPECT (1920.0 / 1080.0)
 
 // render
 void	render_game(t_config *conf);
 
 // backend
+double	get_plane_length(int width, int height);
+void	init_camera_plane(t_config *conf);
 void	calculate_dist(t_config *conf, t_column *col, int i);
 void	run_dda(t_config *conf, t_ray *ray);
 

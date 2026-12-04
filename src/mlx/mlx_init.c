@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/04 22:06:51 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/04 22:22:21 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/04 22:28:12 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/04 22:40:40 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ void	init_mlx(t_config *conf)
 	mlx->width = DEFAULT_W;
 	mlx->height = DEFAULT_H;
 	get_monitor_size(mlx);
+	init_camera_plane(conf);
 	mlx->win = mlx_new_window(mlx->mlx, mlx->width, mlx->height, "cub3D");
 	if (!mlx->win)
 		clean_exit(E_WIN_FAIL, WIN_FAIL, conf, NULL);

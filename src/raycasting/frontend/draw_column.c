@@ -33,7 +33,7 @@ void	init_projection(t_projection *proj, t_image *frame,
 	double	focal_length;
 
 	focal_length = frame->width
-		/ (2.0 * tan(FOV_DEG * 3.14159265358979323846 / 360.0));
+		/ (2.0 * get_plane_length(frame->width, frame->height));
 	proj->line_height = focal_length / column.distance;
 	proj->wall_start = (frame->height - proj->line_height) / 2;
 	wall_end = proj->wall_start + proj->line_height;

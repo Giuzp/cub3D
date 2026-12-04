@@ -68,7 +68,7 @@ RAYCAST_DIR = src/raycasting/
 RAYCAST = raycasting 
 
 RAY_BACK_DIR = src/raycasting/backend/
-RAY_BACK = calculate_dist dda
+RAY_BACK = calculate_dist dda camera_plane
 
 RAY_FRONT_DIR = src/raycasting/frontend/
 RAY_FRONT = init_texture_image \
