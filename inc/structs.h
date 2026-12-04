@@ -101,6 +101,7 @@ typedef struct s_mlx
 {
 	int		height;
 	int		width;
+	double	focal_length;
 	void	*mlx;
 	void	*win;
 	t_image	frame;

@@ -1,6 +1,6 @@
 #include "cub.h"
 
-void	init_projection(t_projection *proj, t_image *frame,
+void	init_projection(t_projection *proj, t_mlx *mlx,
 			t_image *texture, t_column column);
 int		get_tex_y(t_projection *proj, t_image *texture, int y);
 
@@ -16,7 +16,7 @@ void	draw_column(t_config *conf, int x, t_column column)
 		column.distance = 0.000001;
 	frame = &conf->mlx.frame;
 	texture = &conf->mlx.textures[column.texture_id];
-	init_projection(&proj, frame, texture, column);
+	init_projection(&proj, &conf->mlx, texture, column);
 	y = proj.draw_start;
 	while (y < proj.draw_end)
 	{
@@ -26,15 +26,14 @@ void	draw_column(t_config *conf, int x, t_column column)
 	}
 }
 
-void	init_projection(t_projection *proj, t_image *frame,
+void	init_projection(t_projection *proj, t_mlx *mlx,
 		t_image *texture, t_column column)
 {
 	double	wall_end;
-	double	focal_length;
+	t_image	*frame;
 
-	focal_length = frame->width
-		/ (2.0 * get_plane_length(frame->width, frame->height));
-	proj->line_height = focal_length / column.distance;
+	frame = &mlx->frame;
+	proj->line_height = mlx->focal_length / column.distance;
 	proj->wall_start = (frame->height - proj->line_height) / 2;
 	wall_end = proj->wall_start + proj->line_height;
 	if (proj->wall_start < 0)
