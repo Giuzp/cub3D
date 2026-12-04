@@ -6,7 +6,7 @@
 #    By: jturrel <jturrel@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/05 16:33:55 by dcresce           #+#    #+#              #
-#    Updated: 2026/12/04 21:48:42 by jturrel          ###   ########.fr        #
+#    Updated: 2026/12/05 00:09:18 by jturrel          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,7 +26,7 @@ SRCS_DIR 	= ./
 OBJS_DIR 	= obj/
 CC 			= gcc
 RM 			= rm -f
-CFLAGS 		= -Wall -Wextra -Werror -std=c99 -D_POSIX_C_SOURCE=200809L -g #-fsanitize=address
+CFLAGS 		= -Wall -Wextra -Werror -std=c99 -D_POSIX_C_SOURCE=200809L -g -O2 #-fsanitize=address
 
 #Valgrind
 MAP ?= maps/test.cub
