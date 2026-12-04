@@ -42,7 +42,7 @@ int	render_frame(t_config *conf)
 }
 
 /**
- * @brief	Updates frame timing and applies inputs when the minimap is closed
+ * @brief	Applies elapsed movement in steps of at most 0.05 seconds
  *
  * @param[in,out]	conf	Config struct with timing, input and player states
  */
@@ -56,8 +56,13 @@ static void	handle_inputs(t_config *conf)
 	conf->last_time = now;
 	if (dt < 0.0)
 		dt = 0.0;
-	if (dt > 0.05)
-		dt = 0.05;
-	if (!conf->mp.enabled)
+	if (conf->mp.enabled)
+		return ;
+	while (dt > 0.05)
+	{
+		check_movement(conf, 0.05);
+		dt -= 0.05;
+	}
+	if (dt > 0.0)
 		check_movement(conf, dt);
 }
