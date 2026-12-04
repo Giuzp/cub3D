@@ -51,6 +51,15 @@ typedef struct s_image
 	int		endian;
 }	t_image;
 
+typedef struct s_projection
+{
+    double     line_height;
+    double     wall_start;
+    int     draw_start;
+    int     draw_end;
+    int     tex_x;
+}   t_projection;
+
 typedef struct s_mlx
 {
 	int		height;

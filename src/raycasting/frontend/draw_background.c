@@ -8,6 +8,7 @@ void draw_background(t_config *conf)
     int             ceiling;
     t_image         *frame;
 
+    
     frame = &conf->mlx.frame;
     floor = rgb_to_color(conf->col_f);
     ceiling = rgb_to_color(conf->col_c);

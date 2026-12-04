@@ -69,7 +69,8 @@ RAY_FRONT_DIR = src/raycasting/frontend/
 RAY_FRONT = render_column \
 init_texture_image \
 getpixel \
-draw_background
+draw_background \
+draw_column \
 
 SRC_FILES += $(MAIN)
 SRC_FILES += $(addprefix $(PARS_DIR),$(PARS))
