@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 20:22:56 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/03 21:26:01 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/04 23:56:17 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/04 23:58:01 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 static void	generate_minimap_buffer(t_config *conf, t_vec2 *pos);
 static void	draw_minimap(t_config *conf);
+static void	draw_minimap_border(t_config *conf);
+static void	draw_outline(t_image *img, int *pos, int *size, int color);
 
 /**
  * @brief	Renders the minimap in the window
@@ -96,8 +98,61 @@ static void	draw_minimap(t_config *conf)
 					y + conf->mp.offset_y, 0x009ECF70);
 			else
 				put_pixel(&conf->mlx.frame, x + conf->mp.offset_x,
-					y + conf->mp.offset_y, 0x0087CEEB);
+					y + conf->mp.offset_y, 0x00CEEBED);
 		}
 	}
+	draw_minimap_border(conf);
 	draw_player_marker(conf);
+}
+
+/**
+ * @brief	Draws a contrasting frame outside the minimap
+ *
+ * @param[in,out]	conf	Configuration containing the minimap and frame
+ */
+void	draw_minimap_border(t_config *conf)
+{
+	int	layer;
+	int	pos[2];
+	int	size[2];
+	int	color;
+
+	layer = 0;
+	while (++layer <= 6)
+	{
+		pos[0] = conf->mp.offset_x - layer;
+		pos[1] = conf->mp.offset_y - layer;
+		size[0] = conf->mp.width + layer * 2;
+		size[1] = conf->mp.height + layer * 2;
+		color = 0x002B2B2B;
+		if (layer == 1)
+			color = 0x00EEEEEE;
+		draw_outline(&conf->mlx.frame, pos, size, color);
+	}
+}
+
+/**
+ * @brief	Draws a rectangle outline
+ *
+ * @param[in,out]	img		Image to draw on
+ * @param[in]		pos		Top-left coordinates
+ * @param[in]		size	Width and height
+ * @param[in]		color	Outline color
+ */
+static void	draw_outline(t_image *img, int *pos, int *size, int color)
+{
+	int	i;
+
+	i = -1;
+	while (++i < size[0])
+	{
+		put_pixel(img, pos[0] + i, pos[1], color);
+		put_pixel(img, pos[0] + i, pos[1] + size[1] - 1, color);
+	}
+	i = -1;
+	while (++i < size[1])
+	{
+		put_pixel(img, pos[0], pos[1] + i, color);
+		put_pixel(img, pos[0] + size[0] - 1, pos[1] + i, color);
+	}
 }

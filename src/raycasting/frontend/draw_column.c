@@ -57,5 +57,9 @@ int	get_tex_y(t_projection *proj, t_image *texture, int y)
 	pixel_position = y - proj->wall_start;
 	ratio = pixel_position / proj->line_height;
 	tex_y = ratio * texture->height;
+	if (tex_y < 0)
+		tex_y = 0;
+	if (tex_y >= texture->height)
+		tex_y = texture->height - 1;
 	return (tex_y);
 }
