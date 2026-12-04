@@ -6,7 +6,7 @@
 #    By: jturrel <jturrel@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/05 16:33:55 by dcresce           #+#    #+#              #
-#    Updated: 2026/12/02 21:44:48 by jturrel          ###   ########.fr        #
+#    Updated: 2026/12/04 21:48:42 by jturrel          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,7 +26,7 @@ SRCS_DIR 	= ./
 OBJS_DIR 	= obj/
 CC 			= gcc
 RM 			= rm -f
-CFLAGS 		= -Wall -Wextra -Werror -std=c99 -D_POSIX_C_SOURCE=200809L -g -fsanitize=address
+CFLAGS 		= -Wall -Wextra -Werror -std=c99 -D_POSIX_C_SOURCE=200809L -g #-fsanitize=address
 
 #Valgrind
 MAP ?= maps/test.cub
@@ -71,8 +71,7 @@ RAY_BACK_DIR = src/raycasting/backend/
 RAY_BACK = calculate_dist dda
 
 RAY_FRONT_DIR = src/raycasting/frontend/
-RAY_FRONT = render_column \
-init_texture_image \
+RAY_FRONT = init_texture_image \
 getpixel \
 draw_background \
 draw_column \

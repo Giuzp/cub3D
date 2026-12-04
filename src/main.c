@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 22:06:46 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/02 22:06:46 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/04 21:40:32 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/04 21:40:32 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static void	start_game(t_config *conf)
 {
 	init_mlx(conf);
 	init_image(conf);
-	init_texture_image(conf); // if no, clean config
+	init_texture_image(conf);
 	mlx_put_image_to_window(conf->mlx.mlx, conf->mlx.win,
 		conf->mlx.frame.img, 0, 0);
 	mlx_hook(conf->mlx.win, KeyPress, KeyPressMask, key_press, conf);
