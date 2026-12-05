@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 22:12:24 by dcresce           #+#    #+#             */
-/*   Updated: 2026/11/26 22:13:13 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/05 15:47:01 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/05 15:47:01 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,8 +61,6 @@ int	check_color(char *line, int i, t_exit_code *exit_code)
 		return (free_array_code_init(number_array, exit_code));
 	while (array_index < 3 && number_array[array_index])
 	{
-		if (ft_strlen(number_array[array_index]) > 3)
-			return (free_array_code_init(number_array, exit_code));
 		array_index++;
 	}
 	if (array_index != 3 || number_array[array_index])

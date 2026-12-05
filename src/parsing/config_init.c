@@ -6,7 +6,7 @@
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:37:39 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/01 11:37:39 by dcresce          ###   ########.ch       */
+/*   Updated: 2026/12/05 15:45:28 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,9 +125,14 @@ int	atoi_color_data(char **buffer, char *line, t_config *config,
 	int	j;
 	int	check;
 
-	j = 0;
-	while (buffer[j])
+	j = -1;
+	while (buffer[++j])
 	{
+		buffer[j] = trim_line(buffer[j]);
+		if (!buffer[j])
+			return (exit_code_init(exit_code, E_MALLOC, MALLOC), 1);
+		if (!buffer[j][0] || ft_strlen(buffer[j]) > 3)
+			return (exit_code_init(exit_code, E_COL_W, COL_W), 1);
 		if (only_numbers(buffer[j], exit_code))
 			return (1);
 		check = ft_atoi(buffer[j]);
@@ -140,7 +145,6 @@ int	atoi_color_data(char **buffer, char *line, t_config *config,
 			config->col_f[j] = check;
 		else
 			config->col_c[j] = check;
-		j++;
 	}
 	return (0);
 }

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 13:32:44 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/01 13:32:54 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/05 15:35:44 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/05 15:35:44 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,12 +78,7 @@ bool	check_color_commas(char *str)
 	while (str[i])
 	{
 		if (str[i] == ',')
-		{
-			if (i == 0 || !ft_isdigit(str[i - 1])
-				|| !ft_isdigit(str[i + 1]))
-				return (false);
 			commas++;
-		}
 		i++;
 	}
 	return (commas == 2);
