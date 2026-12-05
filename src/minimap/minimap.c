@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/04 23:56:17 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/04 23:58:01 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/05 12:06:51 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/05 12:06:51 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,10 +95,10 @@ static void	draw_minimap(t_config *conf)
 					y + conf->mp.offset_y, 0x00FFF4D7);
 			else if (conf->mp.minimap[y][x] == '0')
 				put_pixel(&conf->mlx.frame, x + conf->mp.offset_x,
-					y + conf->mp.offset_y, 0x009ECF70);
+					y + conf->mp.offset_y, rgb_to_color(conf->col_f));
 			else
 				put_pixel(&conf->mlx.frame, x + conf->mp.offset_x,
-					y + conf->mp.offset_y, 0x00CEEBED);
+					y + conf->mp.offset_y, rgb_to_color(conf->col_c));
 		}
 	}
 	draw_minimap_border(conf);

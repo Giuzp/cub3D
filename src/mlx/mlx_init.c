@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcresce <dcresce@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/04 23:55:16 by dcresce           #+#    #+#             */
-/*   Updated: 2026/12/05 00:15:58 by dcresce          ###   ########.ch       */
+/*   Created: 2026/12/05 12:11:10 by dcresce           #+#    #+#             */
+/*   Updated: 2026/12/05 12:11:39 by dcresce          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	init_mlx(t_config *conf)
 		clean_exit(E_MLX_INIT, MLX_INIT, conf, NULL);
 	mlx->width = DEFAULT_W;
 	mlx->height = DEFAULT_H;
-	get_monitor_size(mlx);
+	//get_monitor_size(mlx);
 	init_camera_plane(conf);
 	mlx->focal_length = mlx->width
 		/ (2.0 * get_plane_length(mlx->width, mlx->height));
