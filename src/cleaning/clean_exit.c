@@ -18,7 +18,7 @@ void	destroy_textures(t_mlx *mlx);
 /**
  * @brief	Cleans the config and exit code structs and exits with the correct
  * 			message and exit code
- * 
+ *
  * @param[in]	err			The exit code
  * @param[in]	msg			The message to display in the terminal
  * @param[in]	conf		The config to free
@@ -42,7 +42,7 @@ void	clean_exit(t_error err, char *msg, t_config *conf,
 
 /**
  * @brief	Cleans the config struct
- * 
+ *
  * @param[in]	config	Config struct to free
  */
 void	clean_config(t_config *config)
@@ -62,9 +62,9 @@ void	clean_config(t_config *config)
 }
 
 /**
- * @brief	Cleans the mlx struct
- * 
- * @param[in]	mlx	Mlx struct to free
+ * @brief	Destroys MiniLibX resources and clears connection and frame fields
+ *
+ * @param[in,out]	mlx	Mlx struct to free
  */
 void	clean_mlx(t_mlx *mlx)
 {
@@ -83,8 +83,8 @@ void	clean_mlx(t_mlx *mlx)
 }
 
 /**
- * @brief	Cleans the minimap struct
- * 
+ * @brief	Frees discovery and minimap buffers without freeing the struct
+ *
  * @param[in]	mp	Minimap to free
  */
 void	clean_minimap(t_minimap *mp)
@@ -97,6 +97,11 @@ void	clean_minimap(t_minimap *mp)
 		free_split(mp->minimap);
 }
 
+/**
+ * @brief	Destroys loaded wall texture images and clears their metadata
+ *
+ * @param[in,out]	mlx	Initialized MiniLibX connection and texture slots
+ */
 void	destroy_textures(t_mlx *mlx)
 {
 	int	i;

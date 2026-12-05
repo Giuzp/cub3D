@@ -12,6 +12,11 @@
 
 #include "cub.h"
 
+/**
+ * @brief	Renders the background and wall columns, then displays the frame
+ *
+ * @param[in,out]	conf	Game state, frame, textures and discovery grid
+ */
 void	render_game(t_config *conf)
 {
 	t_column	column;

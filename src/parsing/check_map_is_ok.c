@@ -18,10 +18,10 @@ int		check_flag_id(t_check_id *id, t_exit_code *exit_code);
 void	free_line(char *line);
 
 /**
- * @brief	Checks that all required identifiers appear before the map
+ * @brief	Checks that the first six nonempty lines contain all identifiers
  *
- * @param[in]	fd			Map file descriptor, closed by this function
- * @param[out]	exit_code	Exit code struct to fill in case of error
+ * @param[in]	fd	Scene descriptor; remains open except on initial read failure
+ * @param[out]	exit_code	Error details to fill on failure
  * @return		0 on success, 1 on error
  */
 int	check_map_is_ok(int fd, t_exit_code *exit_code)
@@ -66,12 +66,12 @@ void	init_id(t_check_id *id)
 }
 
 /**
- * @brief	Reads configuration lines and marks the identifiers found
+ * @brief	Reads up to six nonempty lines and marks their identifiers
  *
- * @param[in,out]	line	Current line, replaced while reading the file
- * @param[out]		id		Struct containing the identifier flags
- * @param[in]		fd		Map file descriptor to read
- * @return		0 when the map is reached, 1 on an unknown identifier
+ * @param[in,out]	line	Current allocated line, freed and replaced while reading
+ * @param[in,out]	id	Identifier flags to update
+ * @param[in]	fd	Scene descriptor to read; remains open
+ * @return		0 after six recognized lines, 1 on invalid input or early EOF
  */
 int	check_id(char **line, t_check_id *id, int fd)
 {
@@ -99,9 +99,9 @@ int	check_id(char **line, t_check_id *id, int fd)
 }
 
 /**
- * @brief	Closes the file descriptor and frees the current line
+ * @brief	Frees an allocated line when it is not NULL
  *
- * @param[in]	line	Allocated line to free
+ * @param[in]	line	Allocated line to release
  */
 void	free_line(char *line)
 {

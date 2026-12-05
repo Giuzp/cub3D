@@ -2,6 +2,12 @@
 
 int	load_texture_image(void *mlx, t_image *texture, char *path);
 
+/**
+ * @brief	Loads the four directional wall textures
+ *
+ * @param[in,out]	conf	Texture paths, MiniLibX connection and destination images
+ * @return		0 on success; exits after cleanup on a loading failure
+ */
 int	init_texture_image(t_config *conf)
 {
 	char	*path[4];
@@ -24,6 +30,16 @@ int	init_texture_image(t_config *conf)
 	return (0);
 }
 
+/**
+ * @brief	Loads an XPM image and retrieves its pixel buffer
+ *
+ * @param[in]	mlx	Initialized MiniLibX connection
+ * @param[out]	texture	Destination image and metadata
+ * @param[in]	path	Path to the XPM file
+ * @return		0 on success, 1 if image loading or pixel access fails
+ *
+ * The caller owns the loaded image and must destroy it with MiniLibX.
+ */
 int	load_texture_image(void *mlx, t_image *texture, char *path)
 {
 	texture->img = mlx_xpm_file_to_image(mlx, path,

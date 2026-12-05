@@ -4,6 +4,13 @@ void	init_projection(t_projection *proj, t_mlx *mlx,
 			t_image *texture, t_column column);
 int		get_tex_y(t_projection *proj, t_image *texture, int y);
 
+/**
+ * @brief	Draws one clipped, textured wall column into the frame
+ *
+ * @param[in,out]	conf	Frame, wall textures and projection settings
+ * @param[in]	x	Screen column in pixels
+ * @param[in]	column	Wall distance, texture ID and horizontal texture coordinate
+ */
 void	draw_column(t_config *conf, int x, t_column column)
 {
 	t_image			*frame;
@@ -26,6 +33,14 @@ void	draw_column(t_config *conf, int x, t_column column)
 	}
 }
 
+/**
+ * @brief	Calculates wall projection bounds and the texture column
+ *
+ * @param[out]	proj	Projection data to initialize
+ * @param[in]	mlx	Frame dimensions and focal length
+ * @param[in]	texture	Texture dimensions
+ * @param[in]	column	Wall hit with a positive distance
+ */
 void	init_projection(t_projection *proj, t_mlx *mlx,
 		t_image *texture, t_column column)
 {
@@ -47,6 +62,14 @@ void	init_projection(t_projection *proj, t_mlx *mlx,
 	proj->tex_x = ((int)(column.wall_x * texture->width));
 }
 
+/**
+ * @brief	Maps a screen row to a clamped vertical texture coordinate
+ *
+ * @param[in]	proj	Wall projection with a positive line height
+ * @param[in]	texture	Texture with a positive height
+ * @param[in]	y	Screen row in pixels
+ * @return		Texture row between 0 and texture height minus one
+ */
 int	get_tex_y(t_projection *proj, t_image *texture, int y)
 {
 	double	pixel_position;

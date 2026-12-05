@@ -17,9 +17,9 @@ static void	init_side_dist(t_config *conf, t_ray *ray);
 static void	get_wall_face(t_ray *ray, t_column *col);
 
 /**
- * @brief	Calculate the distance and fill the column struct
- * 
- * @param[in]	conf	the config struct
+ * @brief	Calculates a wall hit and reveals tiles traversed by the ray
+ *
+ * @param[in,out]	conf	Player, map, viewport and discovery grid
  * @param[out]	col		Column struct to fill
  * @param[in]	i		the column to calculate
  */
@@ -45,8 +45,8 @@ void	calculate_dist(t_config *conf, t_column *col, int i)
 
 /**
  * @brief	Initialize the ray struct for the DDA
- * 
- * @param[in]	conf	the config struct
+ *
+ * @param[in,out]	conf	Player, map, viewport and discovery grid
  * @param[out]	ray		the ray structure
  * @param[in]	i		the column of the screen
  */

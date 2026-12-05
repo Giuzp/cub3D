@@ -1,5 +1,10 @@
 #include "cub.h"
 
+/**
+ * @brief	Fills the frame with ceiling and floor colors
+ *
+ * @param[in,out]	conf	Frame buffer and configured RGB colors
+ */
 void	draw_background(t_config *conf)
 {
 	int		x;

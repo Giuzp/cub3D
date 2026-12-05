@@ -15,9 +15,9 @@
 static void	draw_player_row(t_config *conf, int y);
 
 /**
- * @brief	Draws a pixel to the window
- * 
- * @param[in]	frame	Window where the pixel has to be drawn
+ * @brief	Writes a pixel into an image, ignoring out-of-bounds coordinates
+ *
+ * @param[in,out]	frame	Destination image
  * @param[in]	x		X coordinate of the pixel
  * @param[in]	y		Y coordinate of the pixel
  * @param[in]	color	Color of the pixel
@@ -33,12 +33,12 @@ void	put_pixel(t_image *frame, int x, int y, int color)
 }
 
 /**
- * @brief	Draws a square to the window
- * 
- * @param[in]	img		Window where the pixel has to be drawn
+ * @brief	Draws a filled square into an image
+ *
+ * @param[in,out]	img	Destination image
  * @param[in]	pos		Coordinates of the square
  * @param[in]	size	Dimension of the square
- * @param[in]	color	Color of the square	
+ * @param[in]	color	Color of the square
  */
 void	draw_square(t_image *img, int *pos, int size, int color)
 {

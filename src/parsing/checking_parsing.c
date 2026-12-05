@@ -18,11 +18,11 @@ int	check_if_path_exist(char *line, int i, t_exit_code *exit_code);
 int	free_array_code_init(char **array, t_exit_code *exit_code);
 
 /**
- * @brief	Checks the configuration identifier and its color data
+ * @brief	Checks a color identifier or a texture identifier and readable path
  *
- * @param[in]	line		Configuration line to check
- * @param[in]	i			Index of the identifier in the line
- * @param[out]	exit_code	Exit code struct to fill in case of error
+ * @param[in]	line	Configuration line to check
+ * @param[in]	i	Pointer to the identifier index; left unchanged
+ * @param[out]	exit_code	Error details to fill on failure
  * @return		0 on success, 1 on error
  */
 int	check_identifier(char *line, int *i, t_exit_code *exit_code)
@@ -36,12 +36,14 @@ int	check_identifier(char *line, int *i, t_exit_code *exit_code)
 }
 
 /**
- * @brief	Checks the number and length of the color components
+ * @brief	Checks for two commas and exactly three nonempty components
  *
- * @param[in]	line		Line containing the color identifier and values
- * @param[in]	i			Index of the color identifier
- * @param[out]	exit_code	Exit code struct to fill in case of error
- * @return		0 on success, 1 on error
+ * @param[in]	line	Line containing the color identifier and values
+ * @param[in]	i	Index of the color identifier
+ * @param[out]	exit_code	Error details to fill on failure
+ * @return		0 on success, 1 on format or allocation failure
+ *
+ * Numeric syntax and component ranges are checked by atoi_color_data().
  */
 int	check_color(char *line, int i, t_exit_code *exit_code)
 {
@@ -71,10 +73,10 @@ int	check_color(char *line, int i, t_exit_code *exit_code)
 }
 
 /**
- * @brief	Frees the array and sets the color format error
+ * @brief	Frees color components and records a format or allocation error
  *
- * @param[in]	array		Allocated array to free
- * @param[out]	exit_code	Exit code struct to fill
+ * @param[in]	array	Allocated components, or NULL after allocation failure
+ * @param[out]	exit_code	Receives E_COL_M, or E_MALLOC when array is NULL
  * @return		1
  */
 int	free_array_code_init(char **array, t_exit_code *exit_code)

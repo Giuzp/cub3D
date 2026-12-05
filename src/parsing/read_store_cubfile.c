@@ -20,7 +20,7 @@ int			parse_colour_and_texture(int fd, char **buffer,
 /**
  * @brief	Reads texture and color data into a config struct
  *
- * @param[in]	fd			Map file descriptor, closed while checking the file
+ * @param[in]	fd			Scene descriptor; its read position advances during validation
  * @param[in]	map_path	Path used to reopen the map file
  * @return		A newly allocated config struct
  *
@@ -49,7 +49,7 @@ t_config	*read_store_cubfile(int fd, char *map_path)
 /**
  * @brief	Checks the configuration order and reads its six lines
  *
- * @param[in]	fd			Map file descriptor, closed during the initial check
+ * @param[in]	fd			Scene descriptor; remains open after a successful check
  * @param[in]	map_path	Path used to reopen the map file
  * @param[in,out]	exit_code	Exit code struct used for error handling
  * @return		An allocated array containing the configuration lines

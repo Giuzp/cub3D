@@ -18,7 +18,7 @@ static t_error	flood_fill(char **map, int x, int y);
 
 /**
  * @brief	Validates map shape and content
- * 
+ *
  * @param[in,out]	conf	Configuration owning the map and player
  */
 void	validate_map(t_config *conf)
@@ -46,7 +46,7 @@ void	validate_map(t_config *conf)
 
 /**
  * @brief	Checks for the chars used in the map and the player position
- * 
+ *
  * @param[in,out]	conf	Configuration owning the map and player
  */
 static void	check_chars_and_pos(t_config *conf)
@@ -112,15 +112,14 @@ static void	update_player(t_player *p, int *i_j, char player)
 }
 
 /**
- * @brief	Flood fill algorithm to check the map enclosure
- * 
- * @param[in]	map	The map to check
- * @param[in]	x	Start x position
- * @param[in]	y	Start y position
- * 
- * Recursively visits the four neighboring cells, stopping at walls or
- * visited cells. Returns an error if it reaches a space or goes
- * outside the map. Disconnected areas are not checked by this call.
+ * @brief	Marks connected floor cells and checks their enclosure
+ *
+ * @param[in,out]	map	Mutable map copy; visited floor cells become f
+ * @param[in]	x	Starting column
+ * @param[in]	y	Starting row
+ * @return		0 if enclosed, E_OPEN_MAP at a boundary, E_HOLE_MAP at a space
+ *
+ * Visits four neighbors recursively; disconnected areas require another call.
  */
 static t_error	flood_fill(char **map, int x, int y)
 {

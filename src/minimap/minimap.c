@@ -19,8 +19,8 @@ static void	draw_outline(t_image *img, int *pos, int *size, int color);
 
 /**
  * @brief	Renders the minimap in the window
- * 
- * @param[in]	conf	cub3D configuration struct
+ *
+ * @param[in,out]	conf	cub3D configuration struct
  */
 void	render_minimap(t_config *conf)
 {
@@ -41,9 +41,9 @@ void	render_minimap(t_config *conf)
 
 /**
  * @brief	Fills the minimap buffer
- * 
- * @param[in]	conf	Conf struct with minimap structure and sizes
- * @param[in]	pos		Player positions, here only to respect the 42 norm
+ *
+ * @param[in,out]	conf	Conf struct with minimap structure and sizes
+ * @param[in]	pos		Player position used to center the minimap
  */
 static void	generate_minimap_buffer(t_config *conf, t_vec2 *pos)
 {
@@ -75,9 +75,9 @@ static void	generate_minimap_buffer(t_config *conf, t_vec2 *pos)
 }
 
 /**
- * @brief	Writes the minimap from the buffer to the window
- * 
- * @param[in]	conf	Config struct with minimap buffer and window dimension 
+ * @brief	Draws the minimap buffer, border and player marker into the frame
+ *
+ * @param[in,out]	conf	Config struct with minimap buffer and window dimension
  */
 static void	draw_minimap(t_config *conf)
 {

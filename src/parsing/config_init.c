@@ -113,7 +113,7 @@ int	put_color_data(char *line, t_config *config, int i, t_exit_code *exit_code)
 /**
  * @brief	Converts and stores color values between 0 and 255
  *
- * @param[in]	buffer		Array containing the color components
+ * @param[in,out]	buffer	Color components, trimmed and replaced in place
  * @param[in]	line		Line identifying the floor or ceiling color
  * @param[in,out]	config		Config struct to update
  * @param[out]	exit_code	Exit code struct to fill in case of error

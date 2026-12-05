@@ -16,7 +16,7 @@
  * @brief	Records held keys and handles exit and minimap controls
  *
  * @param[in]	k		Key code received from mlx
- * @param[in]	conf	Config struct with the game state
+ * @param[in,out]	conf	Config struct with the game state
  * @return		0
  */
 int	key_press(int k, t_config *conf)
@@ -47,7 +47,7 @@ int	key_press(int k, t_config *conf)
  * @brief	Clears the held state of released movement and rotation keys
  *
  * @param[in]	k		Key code received from mlx
- * @param[in]	conf	Config struct with the game state
+ * @param[in,out]	conf	Config struct with the game state
  * @return		0
  */
 int	key_release(int k, t_config *conf)
@@ -82,7 +82,7 @@ int	focus_out(t_config *conf)
 /**
  * @brief	Stops the mlx event loop
  *
- * @param[in]	conf	Config struct with the mlx connection
+ * @param[in,out]	conf	Config struct with the mlx connection
  * @return		0
  */
 int	close_window(t_config *conf)

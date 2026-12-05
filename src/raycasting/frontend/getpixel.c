@@ -1,5 +1,13 @@
 #include "cub.h"
 
+/**
+ * @brief	Reads a packed pixel color from an image
+ *
+ * @param[in]	img	Image containing accessible pixel data
+ * @param[in]	x	Pixel column
+ * @param[in]	y	Pixel row
+ * @return		Pixel color, or 0 when coordinates are outside the image
+ */
 int	get_pixel(t_image *img, int x, int y)
 {
 	char	*pixel;
@@ -12,6 +20,12 @@ int	get_pixel(t_image *img, int x, int y)
 	return (*(int *)pixel);
 }
 
+/**
+ * @brief	Copies a texture to the top-left corner of the frame
+ *
+ * @param[in,out]	frame	Destination image; pixels outside its bounds are skipped
+ * @param[in]	texture	Source image to copy
+ */
 void	draw_texture(t_image *frame, t_image *texture)
 {
 	int				x;
@@ -32,6 +46,12 @@ void	draw_texture(t_image *frame, t_image *texture)
 	}
 }
 
+/**
+ * @brief	Packs three RGB components into a 0xRRGGBB color
+ *
+ * @param[in]	rgb	Array of red, green and blue values between 0 and 255
+ * @return		Packed RGB color
+ */
 int	rgb_to_color(int *rgb)
 {
 	int	red;

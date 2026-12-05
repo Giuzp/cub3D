@@ -16,12 +16,13 @@ static char	*get_map_in_one_string(int fd, t_config *conf);
 static void	check_for_empty_lines(char *map_ol, t_config *conf);
 
 /**
- * @brief	Stores the map layout in an array
- * 
- * @param[in]	fd	File descriptor of the .cub map file
- * @return		A newly allocated char array with the map layout
- * 
- * The caller is responsible for freeing the returned array
+ * @brief	Reads the remaining scene lines into a map array
+ *
+ * @param[in]	fd	Scene descriptor at the map section; closed while reading
+ * @param[in,out]	conf	Configuration to release on failure
+ * @return		Allocated, NULL-terminated map array; exits on failure
+ *
+ * The caller owns the returned array and must release it with free_split().
  */
 char	**store_map(int fd, t_config *conf)
 {
@@ -47,12 +48,13 @@ char	**store_map(int fd, t_config *conf)
 }
 
 /**
- * @brief	Stores the map in one string
- * 
- * @param[in]	fd	File descriptor of the .cub map file
- * @return		A newly allocated string with the map
- * 
- * The caller is responsible for freeing the returned string
+ * @brief	Joins the remaining map lines and closes the scene descriptor
+ *
+ * @param[in]	fd	Scene descriptor at the map section; closed by this function
+ * @param[in,out]	conf	Configuration to release if no map is found
+ * @return		Allocated map string, or NULL if joining fails
+ *
+ * The caller must free the returned string. Exits if no line is available.
  */
 static char	*get_map_in_one_string(int fd, t_config *conf)
 {
@@ -84,9 +86,10 @@ static char	*get_map_in_one_string(int fd, t_config *conf)
 }
 
 /**
- * @brief	Checks if in the map there is an empty line
- * 
- * @param[in]	map_ol	The map on one line
+ * @brief	Rejects consecutive newlines inside the trimmed map string
+ *
+ * @param[in]	map_ol	Map string; freed before exiting on an empty line
+ * @param[in,out]	conf	Configuration to release on failure
  */
 static void	check_for_empty_lines(char *map_ol, t_config *conf)
 {

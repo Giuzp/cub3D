@@ -35,11 +35,10 @@ void	check_letter(char letter, t_check_id *id)
 }
 
 /**
- * @brief	Checks if all the paths and colors have been found
- * 
- * @param[in]	id	id struct
- * 
- * Used in check_map_is_ok, here only to respect norminette
+ * @brief	Checks whether all six identifier flags are set
+ *
+ * @param[in]	id	Identifier flags to inspect
+ * @return		1 if all flags are set, 0 otherwise
  */
 int	check_all_id(t_check_id *id)
 {
@@ -59,12 +58,10 @@ int	check_all_id(t_check_id *id)
 }
 
 /**
- * @brief	Check for the correct syntax of the color line
- * 
- * @param[in]	str	String with the color line
- * @return	1 on success, 0 on failure
+ * @brief	Checks whether a string contains exactly two commas
  *
- * Used in checking_parsing, here only to respect norminette
+ * @param[in]	str	Color data to inspect; may be NULL
+ * @return		true for exactly two commas, false otherwise
  */
 bool	check_color_commas(char *str)
 {

@@ -17,7 +17,7 @@ static void	handle_inputs(t_config *conf);
 /**
  * @brief	Updates inputs and renders the game or the enabled minimap
  *
- * @param[in]	conf	Config struct with the minimap state
+ * @param[in,out]	conf	Config struct with the minimap state
  * @return		0
  */
 int	render_frame(t_config *conf)

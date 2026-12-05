@@ -14,7 +14,7 @@
 
 /**
  * @brief	Counts the number of lines in an array
- * 
+ *
  * @param[in]	map	The map of the game (array)
  * @return		Returns the number of lines in int format
  */
@@ -30,10 +30,10 @@ int	count_lines(char **map)
 
 /**
  * @brief	Duplicates a given array
- * 
+ *
  * @param[in]	array	Array to duplicate
- * @return		A newly allocated copy of the array
- * 
+ * @return		An allocated deep copy, or NULL on allocation failure
+ *
  * The caller is responsible for freeing the returned array
  */
 char	**dup_array(char **array)
@@ -92,12 +92,13 @@ bool	check_for_missing_spots(char **map, int *x, int *y)
 }
 
 /**
- * @brief	Counts the number of tiles in the map and gives an
- * 			error if there are too much tiles
- * 
- * @param[in]	map	Map array
- * @param[in]	i	Row of the tile
- * @param[in]	j	Column of the tile
+ * @brief	Counts floor and spawn tiles and exits if the limit is exceeded
+ *
+ * @param[in,out]	conf	Map to inspect and configuration to release on failure
+ * @param[in]	i	Tile row
+ * @param[in]	j	Tile column
+ *
+ * The counter is static and accumulates across calls.
  */
 void	count_walkable_tiles(t_config *conf, int i, int j)
 {

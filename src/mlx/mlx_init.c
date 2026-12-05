@@ -13,9 +13,9 @@
 #include "cub.h"
 
 /**
- * @brief	Inits the mlx window
- * 
- * @param[in]	conf	Config struct with the mlx struct
+ * @brief	Initializes MiniLibX, viewport geometry, camera plane and window
+ *
+ * @param[in,out]	conf	Config struct with the mlx struct
  */
 void	init_mlx(t_config *conf)
 {
@@ -37,9 +37,9 @@ void	init_mlx(t_config *conf)
 }
 
 /**
- * @brief	Initialize mlx image
- * 
- * @param[in]	conf	Config struct with the mlx struct
+ * @brief	Allocates the frame image and retrieves its pixel buffer
+ *
+ * @param[in,out]	conf	Config struct with the mlx struct
  */
 void	init_image(t_config *conf)
 {

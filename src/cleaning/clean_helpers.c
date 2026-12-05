@@ -14,7 +14,7 @@
 
 /**
  * @brief	Closes a fd and does a clean exit with error message and exit code
- * 
+ *
  * @param[in]	fd			fd that needs to be closed
  * @param[in]	err_code	Error code to return
  * @param[in]	err_msg		Error message to display in the terminal
@@ -29,7 +29,7 @@ void	close_exit_clean(int fd, int err_code, char *err_msg,
 
 /**
  * @brief	Does a clean exit, used while reading in a fd
- * 
+ *
  * @param[in]	fd			fd used for the reading to close
  * @param[in]	line		Last read line
  * @param[in]	buffer		Buffer used to store the lines
@@ -48,8 +48,8 @@ void	clean_while_read(int fd, char *line, char **buffer,
 
 /**
  * @brief	Frees and sets to null a pointer
- * 
- * @param[in]	str	Pointer to free
+ *
+ * @param[in,out]	str	Pointer to an allocated string; set to NULL
  */
 void	free_and_null(char **str)
 {
