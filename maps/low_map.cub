@@ -1,11 +1,10 @@
-SO ./textures/mur_buisson_labyrinthe.xpm
-NO ./textures/mur_pierre_chaines.xpm
-EA ./textures/mur_pierre_lianes.xpm
-WE ./textures/mur_pierre_sang_lianes.xpm
+SO ./textures/Low/SO_frise_pixel_64.xpm
+NO ./textures/Low/NO_mur_pixel_64.xpm
+EA ./textures/Low/EA_lierre_pixel_64.xpm
+WE ./textures/Low/WE_minotaure_pixel_64.xpm
 
-C 20,100,225
-F 220,150,34
-
+C 125,215,199
+F 120,89,29
 
         1111111111111111111111111
         1000000000110000000000001
